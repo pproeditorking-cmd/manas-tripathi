@@ -10,7 +10,7 @@
 <meta property="og:description" content="सहजनवा में पुरुषों के कपड़ों की दुकान। शर्ट, जींस, टी-शर्ट, रेडीमेड। रोज़ 9 से 8।">
 <meta property="og:type" content="website">
 <meta property="og:image" content="shop.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%234a2230'/%3E%3Cpath d='M19.5 17.5 32 31 44.5 17.5M32 31v16.5' fill='none' stroke='%23f7f2e9' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%234a2230'/%3E%3Cpath d='M25 15.5 32 22.5 39 15.5 45.5 19 48.5 27.5 42.5 30.5 41.5 47.5 22.5 47.5 21.5 30.5 15.5 27.5 18.5 19Z' fill='%23f7f2e9'/%3E%3C/svg%3E">
 <style>
 
 :root{
@@ -329,6 +329,39 @@ body.fast{--hd:.02s}
   .ribbon div{animation:none !important}
 }
 
+
+.railwrap{position:relative; padding-top:6px}
+.ghost{position:absolute; left:0; right:0; top:42%; text-align:center; font-family:Georgia,"Noto Serif Devanagari",serif;
+  font-size:clamp(2.6rem,15vw,5.4rem); line-height:1; color:rgba(74,34,48,.06); letter-spacing:.02em; pointer-events:none; z-index:0; white-space:nowrap}
+.ggrid{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.gcard{display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line);
+  border-radius:16px; padding:6px 12px 14px; text-align:center; box-shadow:0 10px 26px rgba(60,40,34,.06); transition:transform .25s ease, box-shadow .25s ease}
+.gcard:active{transform:translateY(1px)}
+.gcard .gart{height:132px; display:flex; align-items:flex-start; justify-content:center; overflow:hidden}
+.gcard .gart svg{width:auto; height:150px; display:block; filter:drop-shadow(0 12px 16px rgba(60,40,34,.22))}
+.gcard h4{margin:6px 0 2px; font-size:.98rem; letter-spacing:-.005em}
+.gcard p{margin:0; font-size:.78rem; line-height:1.4; color:var(--muted)}
+.gcard .ask{display:inline-block; margin-top:8px; font-size:.76rem; font-weight:700; color:var(--accent); border-bottom:1px solid rgba(74,34,48,.28)}
+.feat{position:relative; margin-top:18px; border-radius:22px; overflow:hidden; padding:22px 20px 24px;
+  background:linear-gradient(155deg,#1c1013 0%,#2e151c 55%,#45202b 100%); color:#f7f2e9; display:grid; gap:6px}
+.ghostbig{position:absolute; inset:0; display:grid; place-items:center; font-family:Georgia,serif; font-weight:700;
+  font-size:clamp(4rem,26vw,9rem); letter-spacing:.02em; color:rgba(255,255,255,.055); pointer-events:none; z-index:0}
+.featart{position:relative; z-index:1; display:flex; justify-content:center}
+.featart svg{width:auto; height:186px; filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
+.featcopy{position:relative; z-index:1; display:grid; gap:10px; text-align:left}
+.featmeta{margin:0; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:#c0a062}
+.feat h3{margin:0; font-family:Georgia,"Noto Serif Devanagari",serif; font-size:1.7rem; line-height:1.1; color:#f7f2e9}
+.featsub{margin:0; font-size:.9rem; line-height:1.6; color:rgba(247,242,233,.78)}
+.chips{display:flex; gap:7px; flex-wrap:wrap; margin:2px 0 4px}
+.chip{border:1px solid rgba(227,207,168,.42); color:#f2e6d8; border-radius:999px; padding:5px 12px; font-size:.78rem; letter-spacing:.04em}
+.cta2{display:flex; align-items:center; justify-content:center; min-height:50px; border-radius:13px; text-decoration:none;
+  background:linear-gradient(180deg,#fdf4e4,#efd9b6); color:#331520; font-weight:700; font-size:.95rem}
+@media (min-width:560px){
+  .gcard .gart{height:158px}
+  .gcard .gart svg{height:176px}
+  .feat{grid-template-columns:1fr 1fr; align-items:center; gap:18px; padding:28px}
+  .featart svg{height:230px}
+}
 </style>
 </head>
 <body>
@@ -346,9 +379,10 @@ body.fast{--hd:.02s}
   <symbol id="sv-mark" viewBox="0 0 64 64">
     <circle cx="32" cy="32" r="31" fill="#4a2230"/>
     <circle cx="32" cy="32" r="28.1" fill="none" stroke="#c0a062" stroke-width=".9" opacity=".78"/>
-    <path d="M19.5 17.5 L32 31 L44.5 17.5" fill="none" stroke="#f7f2e9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M32 31 V47.5" stroke="#f7f2e9" stroke-width="3.1" stroke-linecap="round"/>
-    <circle cx="32" cy="39.6" r="2.15" fill="#c0a062"/>
+    <path d="M25 15.5 L32 22.5 L39 15.5 L45.5 19 L48.5 27.5 L42.5 30.5 L41.5 47.5 L22.5 47.5 L21.5 30.5 L15.5 27.5 L18.5 19 Z" fill="#f7f2e9"/>
+    <path d="M27.5 15.8 L32 21.6 L36.5 15.8" fill="none" stroke="#4a2230" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M32 22.6 V47.5" stroke="#4a2230" stroke-width="1" opacity=".28"/>
+    <circle cx="32" cy="33" r="1.7" fill="#c0a062"/>
   </symbol>
 </svg>
 <nav class="nav">
@@ -410,29 +444,95 @@ body.fast{--hd:.02s}
         <p class="sec-sub">नीचे जो लिखा है वो दुकान की तस्वीर और Google लिस्टिंग से है। किसी चीज़ का दाम यहाँ नहीं लिखा — दाम दुकान पर ही तय होगा।</p>
       </div>
     </div>
-    <div class="clist">
-      <a class="crow reveal" href="#order" data-cat="पुरुषों की शर्ट">
-        <span class="cn">01</span>
-        <span><h3>शर्ट</h3><p>फॉर्मल और कैज़ुअल शर्ट — दुकान के बाहर रैक पर टँगी दिखती हैं।</p></span>
-        <span class="go">पूछें →</span>
+    <div class="railwrap">
+      <span class="ghost" aria-hidden="true">सिद्ध विनायक</span>
+      <div class="ggrid">
+      <a class="gcard reveal" href="#order" data-cat="पुरुषों की शर्ट">
+        <div class="gart"><svg viewBox="0 0 200 250" role="img" aria-label="शर्ट का नमूना चित्र">
+  <defs><linearGradient id="gs" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#6a3044"/><stop offset="1" stop-color="#3b1824"/></linearGradient></defs>
+  <path d="M100 26 v-6 a7 7 0 0 1 14 0 v3" fill="none" stroke="#c0a062" stroke-width="2.6" stroke-linecap="round"/><path d="M100 26 L66 44 M100 26 L134 44" stroke="#c0a062" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+  <path d="M56 52 Q56 44 66 44 L86 44 L100 66 L114 44 L134 44 Q144 44 144 52 L150 196 Q100 210 50 196 Z" fill="url(#gs)"/>
+  <path d="M56 52 L30 168 L52 176 L68 92 Z" fill="#4a2230"/>
+  <path d="M144 52 L170 168 L148 176 L132 92 Z" fill="#4a2230"/>
+  <path d="M86 44 L100 66 L114 44 L108 38 L100 50 L92 38 Z" fill="#e3cfa8" opacity=".92"/>
+  <path d="M100 66 V206" stroke="#e3cfa8" stroke-width="1.3" opacity=".5"/>
+  <circle cx="100" cy="94" r="2.4" fill="#c0a062"/><circle cx="100" cy="128" r="2.4" fill="#c0a062"/><circle cx="100" cy="162" r="2.4" fill="#c0a062"/>
+  <path d="M118 100 h18 v20 h-18 z" fill="none" stroke="#e3cfa8" stroke-width="1.1" opacity=".4"/>
+</svg></div>
+        <h4>शर्ट</h4>
+        <p>फॉर्मल और कैज़ुअल</p>
+        <span class="ask">पूछें →</span>
       </a>
-      <a class="crow reveal" href="#order" data-cat="जींस और पैंट">
-        <span class="cn">02</span>
-        <span><h3>जींस और पैंट</h3><p>जींस, ट्राउज़र और कैज़ुअल पैंट — कमर का साइज़ दुकान पर पूछ लें।</p></span>
-        <span class="go">पूछें →</span>
+      <a class="gcard reveal" href="#order" data-cat="टी-शर्ट और कैज़ुअल">
+        <div class="gart"><svg viewBox="0 0 200 250" role="img" aria-label="टी-शर्ट का नमूना चित्र">
+  <defs><linearGradient id="gt" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b08a52"/><stop offset="1" stop-color="#8a6a3c"/></linearGradient></defs>
+  <path d="M100 26 v-6 a7 7 0 0 1 14 0 v3" fill="none" stroke="#c0a062" stroke-width="2.6" stroke-linecap="round"/><path d="M100 26 L66 44 M100 26 L134 44" stroke="#c0a062" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+  <path d="M64 50 Q64 42 74 42 L86 42 Q100 56 114 42 L126 42 Q136 42 136 50 L146 200 Q100 212 54 200 Z" fill="url(#gt)"/>
+  <path d="M64 50 L34 96 L54 112 L72 78 Z" fill="#9c7b4a"/>
+  <path d="M136 50 L166 96 L146 112 L128 78 Z" fill="#9c7b4a"/>
+  <path d="M86 42 Q100 58 114 42" fill="none" stroke="#f7f2e9" stroke-width="4.2" stroke-linecap="round" opacity=".85"/>
+  <path d="M60 196 Q100 206 140 196" fill="none" stroke="#f7f2e9" stroke-width="1.2" opacity=".35"/>
+</svg></div>
+        <h4>टी-शर्ट / पोलो</h4>
+        <p>रोज़ पहनने के लिए</p>
+        <span class="ask">पूछें →</span>
       </a>
-      <a class="crow reveal" href="#order" data-cat="टी-शर्ट और कैज़ुअल">
-        <span class="cn">03</span>
-        <span><h3>टी-शर्ट और कैज़ुअल</h3><p>पोलो, टी-शर्ट और रोज़ पहनने वाले कपड़े।</p></span>
-        <span class="go">पूछें →</span>
+      <a class="gcard reveal" href="#order" data-cat="जींस और पैंट">
+        <div class="gart"><svg viewBox="0 0 200 250" role="img" aria-label="जींस का नमूना चित्र">
+  <defs><linearGradient id="gj" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#3a3338"/><stop offset="1" stop-color="#241f23"/></linearGradient></defs>
+  <path d="M100 26 v-6 a7 7 0 0 1 14 0 v3" fill="none" stroke="#c0a062" stroke-width="2.6" stroke-linecap="round"/><path d="M100 26 L66 44 M100 26 L134 44" stroke="#c0a062" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+  <path d="M62 52 H138 L142 108 L134 236 H106 L100 140 L94 236 H66 L58 108 Z" fill="url(#gj)"/>
+  <path d="M62 52 H138 V70 H62 Z" fill="#2c262b"/>
+  <path d="M62 60 H138" stroke="#c0a062" stroke-width="1.2" opacity=".45"/>
+  <path d="M100 70 V104" stroke="#c0a062" stroke-width="1.1" opacity=".4"/>
+  <path d="M74 84 q10 12 0 22" fill="none" stroke="#c0a062" stroke-width="1.1" opacity=".35"/>
+  <path d="M126 84 q-10 12 0 22" fill="none" stroke="#c0a062" stroke-width="1.1" opacity=".35"/>
+  <circle cx="100" cy="64" r="2.2" fill="#c0a062"/>
+  <path d="M66 224 H94 M106 224 H134" stroke="#c0a062" stroke-width="1.1" opacity=".3"/>
+</svg></div>
+        <h4>जींस / पैंट</h4>
+        <p>कमर का साइज़ दुकान पर</p>
+        <span class="ask">पूछें →</span>
       </a>
-      <a class="crow reveal" href="#order" data-cat="कुछ और पूछना है">
-        <span class="cn">04</span>
-        <span><h3>कुछ और चाहिए?</h3><p>जो साइट पर नहीं दिख रहा, वो भी दुकान पर मिल सकता है — फोन करके पूछ लीजिए।</p></span>
-        <span class="go">पूछें →</span>
+      <a class="gcard reveal" href="#order" data-cat="टी-शर्ट और कैज़ुअल">
+        <div class="gart"><svg viewBox="0 0 200 250" role="img" aria-label="पोलो शर्ट का नमूना चित्र">
+  <defs><linearGradient id="gp" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4f4a4c"/><stop offset="1" stop-color="#33302f"/></linearGradient></defs>
+  <path d="M100 26 v-6 a7 7 0 0 1 14 0 v3" fill="none" stroke="#c0a062" stroke-width="2.6" stroke-linecap="round"/><path d="M100 26 L66 44 M100 26 L134 44" stroke="#c0a062" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+  <path d="M64 50 Q64 42 74 42 L86 42 L100 62 L114 42 L126 42 Q136 42 136 50 L146 200 Q100 212 54 200 Z" fill="url(#gp)"/>
+  <path d="M64 50 L34 100 L54 116 L72 80 Z" fill="#3a3638"/>
+  <path d="M136 50 L166 100 L146 116 L128 80 Z" fill="#3a3638"/>
+  <path d="M86 42 L100 62 L114 42 L107 36 L100 50 L93 36 Z" fill="#e3cfa8" opacity=".9"/>
+  <path d="M100 62 V96" stroke="#e3cfa8" stroke-width="1.2" opacity=".45"/>
+  <circle cx="100" cy="78" r="2" fill="#c0a062"/>
+</svg></div>
+        <h4>पोलो कॉलर</h4>
+        <p>कैज़ुअल और ट्रिप के लिए</p>
+        <span class="ask">पूछें →</span>
       </a>
+      </div>
     </div>
-    <p class="sec-sub" style="margin-top:18px">तस्वीरें और जानकारी दुकान की Google लिस्टिंग से ली गई हैं। साइट पर कोई दाम, स्टॉक या ऑफर का दावा नहीं है।</p>
+    <div class="feat reveal">
+      <span class="ghostbig" aria-hidden="true">SHIRT</span>
+      <div class="featart"><svg viewBox="0 0 200 250" role="img" aria-label="शर्ट का नमूना चित्र">
+  <defs><linearGradient id="gsf" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#6a3044"/><stop offset="1" stop-color="#3b1824"/></linearGradient></defs>
+  <path d="M100 26 v-6 a7 7 0 0 1 14 0 v3" fill="none" stroke="#c0a062" stroke-width="2.6" stroke-linecap="round"/><path d="M100 26 L66 44 M100 26 L134 44" stroke="#c0a062" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+  <path d="M56 52 Q56 44 66 44 L86 44 L100 66 L114 44 L134 44 Q144 44 144 52 L150 196 Q100 210 50 196 Z" fill="url(#gsf)"/>
+  <path d="M56 52 L30 168 L52 176 L68 92 Z" fill="#4a2230"/>
+  <path d="M144 52 L170 168 L148 176 L132 92 Z" fill="#4a2230"/>
+  <path d="M86 44 L100 66 L114 44 L108 38 L100 50 L92 38 Z" fill="#e3cfa8" opacity=".92"/>
+  <path d="M100 66 V206" stroke="#e3cfa8" stroke-width="1.3" opacity=".5"/>
+  <circle cx="100" cy="94" r="2.4" fill="#c0a062"/><circle cx="100" cy="128" r="2.4" fill="#c0a062"/><circle cx="100" cy="162" r="2.4" fill="#c0a062"/>
+  <path d="M118 100 h18 v20 h-18 z" fill="none" stroke="#e3cfa8" stroke-width="1.1" opacity=".4"/>
+</svg></div>
+      <div class="featcopy">
+        <p class="featmeta">नमूना चित्र · असली सामान दुकान पर</p>
+        <h3>फॉर्मल शर्ट</h3>
+        <p class="featsub">दुकान की तस्वीर में रैक पर टँगी शर्ट दिखती हैं। रंग, साइज़ और दाम दुकान पर पूछ लीजिए।</p>
+        <div class="chips"><span class="chip">S</span><span class="chip">M</span><span class="chip">L</span><span class="chip">XL</span><span class="chip">XXL</span></div>
+        <a class="cta2" href="#order">WhatsApp पर पूछें</a>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin-top:20px"><b>चित्रों के बारे में साफ़ बात:</b> ऊपर जो कपड़े दिख रहे हैं वो साइट के लिए बनाए गए <b>नमूना चित्र</b> हैं, दुकान की असली फोटो नहीं। दुकान की एक असली तस्वीर ऊपर hero में है। किसी चीज़ का दाम, स्टॉक या ऑफर यहाँ नहीं लिखा — वो दुकान पर ही तय होगा।</p>
   </div>
 </section>
 <section class="band" id="reviews">
