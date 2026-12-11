@@ -152,6 +152,14 @@ section{position:relative; padding:64px 0}
 .field textarea{min-height:78px; resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent-2); outline-offset:1px; border-color:var(--accent-2)}
 .field .hint{display:block; margin-top:6px; font-size:.76rem; color:var(--muted); text-transform:none; letter-spacing:0}
+.photo-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.pickbtn{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border-radius:11px; border:1px solid #d9c7b2;
+  background:#fff; color:var(--accent); font:inherit; font-weight:700; font-size:.9rem; cursor:pointer}
+.pickbtn:active{background:#faf3ea}
+.photoname{font-size:.84rem; color:var(--muted); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.clearbtn{border:0; background:none; color:var(--accent-2); font:inherit; font-size:.84rem; font-weight:700; text-decoration:underline; cursor:pointer; padding:4px}
+.photoprev{margin-top:10px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#faf3ea; max-width:200px}
+.photoprev img{display:block; width:100%; height:auto}
 .two{display:grid; grid-template-columns:1fr; gap:0}
 @media (min-width:430px){.two{grid-template-columns:1fr 1fr; gap:12px}}
 .preview-label{font-size:.76rem; letter-spacing:.03em; color:var(--accent); font-weight:700; margin:0 0 7px}
@@ -420,6 +428,21 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
         <span class="hint">जो पसंद है वो लिख दें — रंग, मौका या कपड़ा।</span>
       </div>
 
+      <div class="field">
+        <label for="f-photo">कपड़े की फोटो (अगर है)</label>
+        <div class="photo-row">
+          <button class="pickbtn" type="button" id="pickBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-2h7.4l1.2 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+            फोटो चुनें
+          </button>
+          <span class="photoname" id="photoName">कोई फोटो नहीं चुनी</span>
+          <button class="clearbtn" type="button" id="clearPhoto" hidden>हटाएँ</button>
+        </div>
+        <input id="f-photo" type="file" accept="image/*" hidden>
+        <div class="photoprev" id="photoPrev" hidden><img id="photoImg" alt="आपकी चुनी हुई कपड़े की फोटो"></div>
+        <span class="hint">जो कपड़ा चाहिए उसकी फोटो गैलरी से चुन लें। फोटो सिर्फ़ आपके फोन में दिखती है — वेबसाइट उसे अपलोड या सेव नहीं करती। WhatsApp खुलने पर वो फोटो खुद अटैच करके भेजें।</span>
+      </div>
+
       <div class="two">
         <div class="field">
           <label for="f-size">साइज़</label>
@@ -536,6 +559,58 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
 
   function clean(v){ return (v || '').replace(/\s+/g, ' ').trim(); }
 
+  var photoInput = byId('f-photo'), photoPrev = byId('photoPrev'), photoImg = byId('photoImg'),
+      photoName = byId('photoName'), pickBtn = byId('pickBtn'), clearBtn = byId('clearPhoto');
+  var hasPhoto = false;
+
+  function resetPhoto(){
+    hasPhoto = false;
+    photoInput.value = '';
+    photoPrev.hidden = true;
+    photoImg.removeAttribute('src');
+    photoName.textContent = 'कोई फोटो नहीं चुनी';
+    clearBtn.hidden = true;
+  }
+
+  if (pickBtn) {
+    pickBtn.addEventListener('click', function(){ photoInput.click(); });
+    clearBtn.addEventListener('click', function(){ resetPhoto(); refresh(); });
+
+    photoInput.addEventListener('change', function(){
+      var f = photoInput.files && photoInput.files[0];
+      if (!f) return;
+      hasPhoto = true;
+      photoName.textContent = f.name ? f.name.slice(0, 30) : 'फोटो चुनी गई';
+      clearBtn.hidden = false;
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var MAX = 1000, w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+          var sc = Math.min(1, MAX / Math.max(w, h));
+          var c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(w * sc));
+          c.height = Math.max(1, Math.round(h * sc));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          photoImg.src = c.toDataURL('image/jpeg', 0.82);
+          c.width = c.height = 0;
+          photoPrev.hidden = false;
+        } catch (err) {
+          photoPrev.hidden = true;
+          photoName.textContent = 'फोटो चुनी गई (प्रीव्यू नहीं बना)';
+        }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function(){
+        photoPrev.hidden = true;
+        photoName.textContent = 'फोटो चुनी गई (प्रीव्यू नहीं बना)';
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+      refresh();
+    });
+  }
+
   function buildMessage(forPreview){
     var name = clean(byId('f-name').value);
     var phone = clean(byId('f-phone').value).replace(/[^0-9]/g, '');
@@ -552,6 +627,7 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
     lines.push('');
     lines.push('कैटेगरी: ' + cat);
     if (item) lines.push('क्या चाहिए: ' + item);
+    if (hasPhoto) lines.push('फोटो: कपड़े की जो फोटो मैंने चुनी है, वो इस चैट में भेजी जा रही है।');
     lines.push('साइज़: ' + size);
     lines.push('संख्या: ' + qty);
     lines.push('');
