@@ -357,12 +357,22 @@ body.fast{--hd:.02s}
 .citem .code{font-size:.58rem; letter-spacing:.24em; text-transform:uppercase; color:#c0a062; font-weight:700}
 .citem .nm{font-size:.82rem; line-height:1.25; color:rgba(247,242,233,.88)}
 .citem .slot{position:relative; aspect-ratio:4/5; border-radius:4px; overflow:hidden; isolation:isolate;
-  background:linear-gradient(178deg,#232323 0%,#1e1e1e 60%,#1a1a1a 100%);
+  background:linear-gradient(178deg,var(--tint1,#232323) 0%,var(--tint2,#1a1a1a) 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), 0 20px 34px -22px rgba(0,0,0,.95);
-  transition:box-shadow .4s ease}
-.citem .slot:has(img){background:transparent; box-shadow:none}
+  transition:box-shadow .4s ease, background .5s ease}
+.citem .slot:has(img){box-shadow:0 22px 40px -26px rgba(0,0,0,.9)}
 .citem:hover .slot{box-shadow:inset 0 0 0 1px rgba(192,160,98,.28), 0 24px 40px -22px rgba(0,0,0,.95)}
-.citem .slot img{display:block; width:100%; height:100%; object-fit:cover; object-position:center}
+.citem .slot img{display:block; width:100%; height:100%; object-fit:cover; object-position:center 44%;
+  -webkit-mask-image:radial-gradient(126% 118% at 50% 46%, #000 56%, rgba(0,0,0,.62) 84%, rgba(0,0,0,.16) 100%);
+  mask-image:radial-gradient(126% 118% at 50% 46%, #000 56%, rgba(0,0,0,.62) 84%, rgba(0,0,0,.16) 100%)}
+.citem .slot::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0;
+  transition:opacity .6s ease;
+  background:radial-gradient(118% 104% at 50% 46%, rgba(0,0,0,0) 50%, rgba(0,0,0,.42) 100%)}
+.citem .slot:has(img)::after{opacity:1}
+.citem .slot.imgfail img{display:none}
+.citem .slot.imgfail::after{opacity:0}
+.citem .slot.imgfail .empty{display:grid}
+.citem .slot.imgfail .floor{display:block}
 .citem .slot .floor{position:absolute; left:50%; bottom:7%; width:62%; height:14px; transform:translateX(-50%);
   border-radius:50%; background:radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 72%); z-index:1}
 .citem .slot .empty{position:absolute; inset:auto 0 18%; z-index:2; display:grid; gap:4px; justify-items:center;
@@ -962,6 +972,60 @@ body.fast{--hd:.02s}
   measure(); frame();
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){ measure(); frame(); }, {passive:true});
+})();
+</script>
+<script>
+(function(){
+  /* each tile's backdrop takes its colour from that garment photo's own edge tone */
+  var slots = document.querySelectorAll('.citem .slot');
+  if (!slots.length) return;
+  function toHsl(r,g,b){
+    r/=255; g/=255; b/=255;
+    var mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, h=0, s=0, l=(mx+mn)/2;
+    if (d){
+      s = l>.5 ? d/(2-mx-mn) : d/(mx+mn);
+      if (mx===r) h=((g-b)/d + (g<b?6:0)); else if (mx===g) h=(b-r)/d+2; else h=(r-g)/d+4;
+      h*=60;
+    }
+    return [h,s,l];
+  }
+  function sample(img){
+    try {
+      var c=document.createElement('canvas'); c.width=32; c.height=40;
+      var x=c.getContext('2d');
+      x.drawImage(img,0,0,32,40);
+      var d=x.getImageData(0,0,32,40).data, rs=0, gs=0, bs=0, n=0, y, X, i;
+      for (y=0;y<40;y++){ for (X=0;X<32;X++){
+        if (!(X<4 || X>27 || y<5 || y>34)) continue;   /* border ring = the photo's own backdrop */
+        i=(y*32+X)*4; rs+=d[i]; gs+=d[i+1]; bs+=d[i+2]; n++;
+      }}
+      if (!n) return null;
+      return [rs/n, gs/n, bs/n];
+    } catch(e){ return null; }
+  }
+  function apply(slot, rgb){
+    if (!rgb){ slot.removeAttribute('data-tint'); slot.style.removeProperty('--tint1'); slot.style.removeProperty('--tint2'); return; }
+    var t=toHsl(rgb[0],rgb[1],rgb[2]), h=t[0], sat=t[1], l=t[2];
+    sat = Math.max(.05, Math.min(sat, .34));            /* muted studio tone, never garish */
+    var l1 = Math.min(.27, Math.max(.15, l*.92));       /* top of the niche */
+    var l2 = Math.max(.10, l1-.075);                    /* floor of the niche */
+    slot.style.setProperty('--tint1','hsl('+h.toFixed(0)+' '+Math.round(sat*100)+'% '+Math.round(l1*100)+'%)');
+    slot.style.setProperty('--tint2','hsl('+h.toFixed(0)+' '+Math.round(sat*100)+'% '+Math.round(l2*100)+'%)');
+    slot.setAttribute('data-tint','on');
+  }
+  Array.prototype.forEach.call(slots, function(slot){
+    var img = slot.querySelector('img');
+    if (!img) return;
+    var done = false;
+    function go(){ if (done || !img.naturalWidth) return; done = true; apply(slot, sample(img)); }
+    if (img.complete && img.naturalWidth) go();
+    img.addEventListener('load', go);
+    img.addEventListener('error', function(){
+      slot.classList.add('imgfail');
+      slot.setAttribute('aria-label','फोटो उपलब्ध नहीं');
+      apply(slot, null);
+    });
+  });
 })();
 </script>
 <script type="application/ld+json">
