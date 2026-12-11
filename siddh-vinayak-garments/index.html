@@ -229,11 +229,23 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
 
 /* ===== catalogue-first masthead ===== */
 .wrap.wide{max-width:1180px}
+.stage3d{position:absolute; top:0; right:-6%; width:64%; height:100%; z-index:0; pointer-events:none;
+  opacity:.95; -webkit-mask-image:radial-gradient(84% 92% at 60% 44%, #000 24%, rgba(0,0,0,.62) 58%, rgba(0,0,0,.18) 82%, transparent 96%);
+  mask-image:radial-gradient(84% 92% at 60% 44%, #000 24%, rgba(0,0,0,.62) 58%, rgba(0,0,0,.18) 82%, transparent 96%)}
+.stage3d canvas{display:block; width:100%; height:100%}
+.stage3d.flat{background:
+  radial-gradient(46% 52% at 62% 44%, rgba(207,167,104,.16) 0%, rgba(94,37,54,.22) 46%, transparent 78%),
+  radial-gradient(30% 34% at 70% 62%, rgba(0,0,0,.55), transparent 70%)}
+@media (max-width:759px){
+  .stage3d{right:-22%; width:104%; opacity:.8;
+    -webkit-mask-image:radial-gradient(66% 62% at 58% 40%, #000 34%, rgba(0,0,0,.4) 72%, transparent 100%);
+    mask-image:radial-gradient(66% 62% at 58% 40%, #000 34%, rgba(0,0,0,.4) 72%, transparent 100%)}
+}
 .mast{position:relative; padding:104px 0 26px; overflow:hidden;
   background:
     radial-gradient(120% 80% at 50% -10%, rgba(104,34,52,.72) 0%, transparent 62%),
     linear-gradient(180deg,#0a0a0a 0%, #121212 82%, #121212 100%)}
-.mast .wrap{display:grid; gap:14px}
+.mast .wrap{display:grid; gap:14px; position:relative; z-index:1}
 .mastrow{display:flex; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--line)}
 .mmark{width:30px; height:30px; flex:0 0 30px}
 .mkick,.mright{margin:0; font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--accent-2)}
@@ -511,6 +523,9 @@ body.fast{--hd:.02s}
   </div>
 </nav>
 <header class="mast" id="top">
+  <div class="stage3d" id="stage3d" aria-hidden="true">
+    <canvas id="cloth3d"></canvas>
+  </div>
   <div class="wrap wide">
     <div class="mastrow">
       <svg class="mmark" viewBox="0 0 64 64" aria-hidden="true"><use href="#sv-mark"/></svg>
@@ -1090,6 +1105,103 @@ body.fast{--hd:.02s}
     });
   });
 })();
+</script>
+<script type="module">
+/* Draped cloth in near-black with a brass rim light. Free, code-only: no models, no services. */
+const stage = document.getElementById('stage3d');
+const canvas = document.getElementById('cloth3d');
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function flat(){ if (stage) { stage.classList.add('flat'); if (canvas) canvas.remove(); } }
+
+function webglOK(){
+  try {
+    const c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch (e) { return false; }
+}
+
+if (!stage || !canvas || reduce || !webglOK()) {
+  flat();
+} else {
+  import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js').then(function(THREE){
+    const W = stage.clientWidth || 600, H = stage.clientHeight || 460;
+    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false, powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setSize(W, H, false);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 40);
+    camera.position.set(0, 0.1, 6.5);
+
+    /* one folded cloth panel: plane pushed into soft vertical folds, fixed at the top like a hanging garment */
+    const geo = new THREE.PlaneGeometry(5.8, 5.8, 56, 56);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i);
+      const hang = (y + 2.9) / 5.8;                        /* 1 at the top, 0 at the hem */
+      const fold = Math.sin(x * 1.55 + 0.55) * 0.42 + Math.sin(x * 3.1 - 1.1) * 0.16;
+      const z = fold * (0.30 + 0.70 * (1 - hang)) + Math.sin(y * 1.7 + x * 0.8) * 0.035;
+      pos.setZ(i, z);
+    }
+    geo.computeVertexNormals();
+
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x1b1917, roughness: 0.36, metalness: 0.72, side: THREE.DoubleSide, flatShading: false
+    });
+    const cloth = new THREE.Mesh(geo, mat);
+    cloth.rotation.set(0.12, -0.38, -0.04);
+    scene.add(cloth);
+
+    /* brass key light, deep wine fill, thin rim from behind */
+    const key = new THREE.DirectionalLight(0xf0c78e, 4.4); key.position.set(-3.2, 3.4, 4.2); scene.add(key);
+    const fill = new THREE.DirectionalLight(0x7b3046, 1.9); fill.position.set(4.0, -1.6, 2.4); scene.add(fill);
+    const rim = new THREE.PointLight(0xffdcaa, 7.5, 12, 2); rim.position.set(2.6, 1.4, -2.4); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0x161210, 1.5));
+    const top = new THREE.DirectionalLight(0xffe6bf, 1.4); top.position.set(0.4, 5.5, 1.2); scene.add(top);
+
+    let running = true, visible = true, raf = null, last = 0;
+    const clock = new THREE.Clock();
+
+    function draw(now){
+      raf = null;
+      if (!running || !visible) return;
+      if (now - last < 32) { raf = requestAnimationFrame(draw); return; }   /* ~30fps cap */
+      last = now;
+      const t = clock.getElapsedTime();
+      cloth.rotation.y = -0.42 + Math.sin(t * 0.16) * 0.16;
+      cloth.rotation.z = -0.05 + Math.sin(t * 0.11) * 0.02;
+      cloth.position.y = Math.sin(t * 0.24) * 0.045;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(draw);
+    }
+    function start(){ if (!raf && running && visible) raf = requestAnimationFrame(draw); }
+    function stop(){ if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){
+        visible = es[0].isIntersecting; if (visible) start(); else stop();
+      }, {threshold: 0.01}).observe(stage);
+    }
+    document.addEventListener('visibilitychange', function(){
+      running = !document.hidden; if (running) start(); else stop();
+    });
+
+    let rw = 0;
+    window.addEventListener('resize', function(){
+      if (rw) return;
+      rw = setTimeout(function(){
+        rw = 0;
+        const w = stage.clientWidth || W, h = stage.clientHeight || H;
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }, 220);
+    }, {passive:true});
+
+    renderer.render(scene, camera);
+    start();
+  }).catch(flat);
+}
 </script>
 <script type="application/ld+json">
 {
