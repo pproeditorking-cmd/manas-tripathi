@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manas — thoda 3D</title>
+<meta name="description" content="Ek chhota sa 3D page. Object 26 patli lines se bana hai, koi library nahi. Bas scroll karo.">
+<meta name="theme-color" content="#f7f1e9">
+<style>
+  :root{
+    --ink:#2b221c;
+    --ink-soft:rgba(43,34,28,.64);
+    --ink-faint:rgba(43,34,28,.36);
+    --line:rgba(43,34,28,.15);
+    --accent:#b06a4a;
+    --paper:#f7f1e9;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html,body{margin:0;padding:0;overflow-x:clip;background:var(--paper);color:var(--ink)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    min-height:100svh;
+  }
+  .wash{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(120% 75% at 50% -8%, #fffdf9 0%, rgba(255,253,249,0) 62%),
+      radial-gradient(85% 55% at 88% 108%, #f2d7c3 0%, rgba(242,215,195,0) 72%),
+      radial-gradient(70% 45% at 4% 82%, #e7e2f0 0%, rgba(231,226,240,0) 70%),
+      linear-gradient(180deg,#f8f2ea 0%,#efe4d7 52%,#e8dacb 100%);
+  }
+  .grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.32;
+    background-image:radial-gradient(rgba(43,34,28,.16) .5px, transparent .6px);
+    background-size:3px 3px;mix-blend-mode:multiply;
+  }
+  .progress{
+    position:fixed;top:0;left:0;right:0;height:2px;z-index:40;
+    background:linear-gradient(90deg,var(--accent),#c98a63);
+    transform:scaleX(0);transform-origin:0 50%;opacity:.7;
+  }
+  main{position:relative;z-index:2}
+
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    padding:max(1.4rem,env(safe-area-inset-top)) 1.4rem max(2.6rem,env(safe-area-inset-bottom));
+    position:relative;overflow:clip;
+  }
+  .eyebrow{
+    position:absolute;top:max(1.5rem,env(safe-area-inset-top));left:0;right:0;text-align:center;
+    font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;
+  }
+  .stage{
+    position:absolute;top:0;left:0;right:0;height:100%;display:grid;place-items:center;
+    pointer-events:none;perspective:900px;perspective-origin:50% 46%;
+  }
+  .obj-wrap{
+    position:relative;width:min(70vw,280px);height:min(70vw,280px);
+    transform:translateY(-2svh) scale(var(--hero-scale,1));will-change:transform;
+  }
+  .glow{
+    position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 50% 50%, rgba(255,214,180,.85) 0%, rgba(255,206,168,.34) 34%, rgba(255,206,168,0) 66%);
+    filter:blur(6px);opacity:.9;
+  }
+  .obj{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(var(--ry,0deg));will-change:transform}
+  .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid var(--ring-ink,rgba(43,34,28,.30));transform-style:preserve-3d}
+  .cap{position:absolute;left:50%;top:50%;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, rgba(255,255,255,.95), rgba(255,236,214,.75) 55%, rgba(214,168,132,.35) 100%);
+    box-shadow:0 0 22px rgba(255,206,168,.55)}
+  .glass{position:absolute;left:50%;top:50%;border-radius:50%;
+    background:radial-gradient(circle at 36% 26%, rgba(255,255,255,.96) 0%, rgba(255,248,240,.62) 34%, rgba(246,214,188,.34) 62%, rgba(206,158,126,.26) 88%, rgba(186,136,104,.22) 100%);
+    box-shadow:inset -16px -20px 34px rgba(150,96,66,.22), inset 12px 14px 26px rgba(255,255,255,.85), 0 22px 44px -24px rgba(120,80,50,.5);
+    filter:blur(.3px)}
+  .spec{position:absolute;left:50%;top:50%;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%);
+    filter:blur(3px)}
+  .orbit{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(43,34,28,.18);transform-style:preserve-3d}
+  .dot{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff, var(--accent));box-shadow:0 0 12px rgba(176,106,74,.55)}
+  .shadow{position:absolute;left:50%;bottom:2%;width:58%;height:16px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at 50% 50%, rgba(43,34,28,.22), rgba(43,34,28,0) 70%);filter:blur(5px)}
+
+  .hero-copy{position:relative;width:100%;max-width:34rem;text-align:center;padding-bottom:.4rem}
+  h1{margin:0;font-family:Georgia,"Times New Roman","Noto Serif",serif;font-weight:400;
+    font-size:clamp(2.55rem,11.4vw,4.4rem);line-height:.98;letter-spacing:-.035em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .sub{margin:.95rem auto 0;max-width:26rem;font-size:.95rem;color:var(--ink-soft)}
+  .cue{margin:1.2rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+    font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+  .cue .line{display:block;width:1px;height:34px;transform-origin:50% 0;
+    background:linear-gradient(180deg,var(--ink-faint),rgba(43,34,28,0));
+    animation:drop 2.1s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes drop{0%{transform:scaleY(.2);opacity:.2}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  .section{padding:clamp(3.6rem,11vw,6.5rem) 1.4rem;max-width:34rem;margin:0 auto}
+  .num{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);
+    font-weight:600;display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}
+  .num::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{margin:0 0 .8rem;font-family:Georgia,"Times New Roman","Noto Serif",serif;font-weight:400;
+    font-size:clamp(1.7rem,6.4vw,2.3rem);line-height:1.1;letter-spacing:-.02em}
+  .section p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.98rem}
+  .section p strong{color:var(--ink);font-weight:600}
+  .facts{display:grid;grid-template-columns:1fr;gap:.6rem;margin:1.4rem 0 0;padding:0;list-style:none}
+  .facts li{display:flex;align-items:baseline;gap:.7rem;padding:.75rem .9rem;border:1px solid var(--line);
+    border-radius:14px;background:rgba(255,255,255,.42);font-size:.9rem;color:var(--ink-soft)}
+  .facts b{color:var(--accent);font-weight:600;font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;min-width:4.6rem}
+
+  .close{padding:clamp(3.5rem,12vw,6rem) 1.4rem max(3rem,env(safe-area-inset-bottom));
+    text-align:center;max-width:34rem;margin:0 auto}
+  .mini{position:relative;width:min(46vw,190px);height:min(46vw,190px);margin:0 auto 2.2rem;perspective:700px}
+  .mini .obj-wrap{width:100%;height:100%;transform:none}
+  .close h2{font-size:clamp(2rem,8.6vw,3rem);margin-bottom:.7rem}
+  .close p{color:var(--ink-soft);margin:0 auto 1.8rem;max-width:24rem;font-size:.95rem}
+  .btns{display:flex;flex-direction:column;gap:.65rem;max-width:22rem;margin:0 auto}
+  .btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;
+    padding:.9rem 1.4rem;border-radius:999px;font-size:.95rem;font-weight:600;text-decoration:none;
+    transition:transform .18s ease;-webkit-tap-highlight-color:transparent}
+  .btn:active{transform:scale(.975)}
+  .btn.solid{background:var(--ink);color:#fdf8f2;box-shadow:0 10px 26px -12px rgba(43,34,28,.65)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.4)}
+  footer{padding:2.4rem 1.4rem 3rem;text-align:center;font-size:.66rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-faint);border-top:1px solid var(--line);max-width:34rem;margin:0 auto}
+
+  .reveal{opacity:0;transform:translateY(18px);
+    transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  html:not(.js) .reveal{opacity:1;transform:none}
+
+  @media (min-width:720px){
+    .facts{grid-template-columns:1fr 1fr}
+    .btns{flex-direction:row;max-width:30rem}
+    .btn{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .cue .line{animation:none;opacity:.5}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wash"></div>
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="eyebrow">Manas &middot; thoda 3D</div>
+    <div class="stage">
+      <div class="obj-wrap" id="heroWrap">
+        <div class="glow"></div>
+        <div class="obj" id="heroObj"></div>
+        <div class="shadow"></div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <h1>Thoda 3D,<br>poora <em>mann se.</em></h1>
+      <p class="sub">Ek chhota sa page. Object 26 patli lines se bana hai: koi photo nahi, koi library nahi. Bas scroll karo.</p>
+      <div class="cue"><span>scroll</span><span class="line"></span></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="num">01: Ye kya hai</div>
+    <h2>Ek page. Ek object. Bas.</h2>
+    <p>Jo bottle jaisa cheez ghoom raha hai, wo <strong>26 patli lines</strong> se bana hai. Sab CSS 3D mein rakhi hui hain, koi image file nahi. Scroll karne se wo dheere dheere ghoomta hai.</p>
+    <p>Koi photo nahi, koi video nahi. Jo dikh raha hai, page khud bana raha hai.</p>
+  </section>
+
+  <section class="section reveal">
+    <div class="num">02: Kaam</div>
+    <h2>Video, type, aur thoda experiment.</h2>
+    <p>Video edits, typography wale clips, AI se banaye scenes. Hindi mein, chill vibe ke saath. Reels aur Shorts ke liye chhote chhote edits.</p>
+    <ul class="facts">
+      <li><b>Edit</b> reels, shorts, song edits</li>
+      <li><b>Type</b> motion typography, lyrics clips</li>
+      <li><b>AI</b> generated scenes, thumbnails</li>
+    </ul>
+  </section>
+
+  <section class="section reveal">
+    <div class="num">03: Chhota promise</div>
+    <h2>Free, koi popup nahi.</h2>
+    <p>Koi login nahi, koi tracking nahi, koi ads nahi. Ek hi HTML file, mobile ke liye banayi hui, purane phone pe bhi smooth chalne ke liye halki rakhi hai.</p>
+  </section>
+
+  <section class="close reveal">
+    <div class="mini"><div class="obj-wrap" id="miniWrap"><div class="obj" id="miniObj"></div></div></div>
+    <h2>Baith ke baat karein?</h2>
+    <p>Kuch banana hai to message kar do. Idea bhejo, baaki main sambhal lunga.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://pproeditorking-cmd.github.io/manas-tripathi/">Pura portfolio dekho</a>
+      <a class="btn ghost" href="https://instagram.com/manas_x_paradox">Instagram pe DM</a>
+    </div>
+  </section>
+</main>
+
+<footer>Banaya gaya &middot; HTML + CSS 3D &middot; koi library nahi</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- build the object: 26 contour rings, lathe style ----
+  function build(el, scale){
+    if(!el) return null;
+    var N = 22, frag = document.createDocumentFragment();
+    // soft orb profile: open at both ends, widest in the middle
+    function radiusAt(t){
+      return .80 * Math.pow(Math.sin(Math.PI * (.06 + t * .88)), .42);
+    }
+    var glass = document.createElement('div');
+    glass.className = 'glass';
+    var gr = scale * .77;
+    glass.style.width = (gr * 2) + 'px';
+    glass.style.height = (gr * 2) + 'px';
+    glass.style.margin = (-gr) + 'px 0 0 ' + (-gr) + 'px';
+    glass.style.transform = 'translateY(0px)';
+    frag.appendChild(glass);
+
+    for(var i = 0; i < N; i++){
+      var t = i / (N - 1);
+      var r = radiusAt(t) * scale;
+      var y = (t - .5) * scale * 1.62;
+      var ring = document.createElement('div');
+      ring.className = 'ring';
+      var op = .14 + .40 * Math.sin(Math.PI * Math.min(1, t * 1.1));
+      ring.style.setProperty('--ring-ink', 'rgba(43,34,28,' + op.toFixed(2) + ')');
+      ring.style.width = (r * 2) + 'px';
+      ring.style.height = (r * 2) + 'px';
+      ring.style.margin = (-r) + 'px 0 0 ' + (-r) + 'px';
+      ring.style.transform = 'translateY(' + y.toFixed(2) + 'px) rotateX(90deg)';
+      frag.appendChild(ring);
+    }
+    // glowing core
+    var spec = document.createElement('div');
+    spec.className = 'spec';
+    spec.style.width = (scale * .30) + 'px';
+    spec.style.height = (scale * .17) + 'px';
+    spec.style.margin = (-scale * .085) + 'px 0 0 ' + (-scale * .15) + 'px';
+    spec.style.transform = 'translate(' + (-scale * .22).toFixed(1) + 'px,' + (-scale * .40).toFixed(1) + 'px) rotate(-24deg)';
+    frag.appendChild(spec);
+    // meridians: tall ellipses spun around Y so the form reads as 3D
+    var maxR = scale * .80, halfH = scale * .81;
+    [0, 45, 90, 135].forEach(function(deg){
+      var m = document.createElement('div');
+      m.className = 'ring merid';
+      m.style.width = (maxR * 2) + 'px';
+      m.style.height = (halfH * 2) + 'px';
+      m.style.margin = (-halfH) + 'px 0 0 ' + (-maxR) + 'px';
+      m.style.borderColor = 'rgba(43,34,28,.10)';
+      m.style.transform = 'rotateY(' + deg + 'deg)';
+      frag.appendChild(m);
+    });
+    // two tilted orbits + dots
+    [[scale * 1.34, 22], [scale * 1.16, -38]].forEach(function(o){
+      var orbit = document.createElement('div');
+      orbit.className = 'orbit';
+      orbit.style.width = (o[0] * 2) + 'px';
+      orbit.style.height = (o[0] * 2) + 'px';
+      orbit.style.margin = (-o[0]) + 'px 0 0 ' + (-o[0]) + 'px';
+      orbit.style.transform = 'rotateX(74deg) rotateZ(' + o[1] + 'deg)';
+      var dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.style.transform = 'translate(' + o[0] + 'px,0)';
+      orbit.appendChild(dot);
+      frag.appendChild(orbit);
+    });
+    el.appendChild(frag);
+    return el;
+  }
+
+  var heroObj = build(document.getElementById('heroObj'), 100);
+  var miniObj = build(document.getElementById('miniObj'), 52);
+
+  // ---- scroll driven rotation ----
+  var progress = document.getElementById('progress');
+  var heroWrap = document.getElementById('heroWrap');
+  var hero = document.getElementById('hero');
+  var ticking = false, spin = 0;
+
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var p = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+    progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+
+    if(heroObj){
+      // 0 -> 420deg over the first screen, then keeps drifting slowly
+      var ry = (y / Math.max(1, window.innerHeight)) * 260 + p * 240;
+      heroObj.style.setProperty('--ry', ry.toFixed(1) + 'deg');
+      heroObj.style.transform = 'rotateX(-14deg) rotateY(' + ry.toFixed(1) + 'deg)';
+    }
+    if(miniObj){
+      miniObj.style.transform = 'rotateX(-12deg) rotateY(' + (p * 300).toFixed(1) + 'deg)';
+    }
+    if(heroWrap && !reduce){
+      var fade = Math.min(1, y / Math.max(1, window.innerHeight * .8));
+      heroWrap.style.transform = 'translateY(-2svh) scale(' + (1 - fade * .12).toFixed(3) + ')';
+      heroWrap.style.opacity = (1 - fade * .55).toFixed(3);
+    }
+  }
+  function requestTick(){ if(!ticking){ ticking = true; window.requestAnimationFrame(onScroll); } }
+
+  window.addEventListener('scroll', requestTick, {passive:true});
+  window.addEventListener('resize', requestTick);
+  onScroll();
+
+  // ---- gentle idle float (skipped when reduced motion) ----
+  if(!reduce && heroObj){
+    var start = performance.now();
+    (function float(){
+      var t = (performance.now() - start) / 1000;
+      var y = Math.sin(t * .9) * 6;
+      heroObj.style.setProperty('--float', y.toFixed(2) + 'px');
+      var wrap = document.getElementById('heroObj').parentNode;
+      var base = window.scrollY / Math.max(1, window.innerHeight) * 260;
+      heroObj.style.translate = '0 ' + y.toFixed(2) + 'px';
+      requestAnimationFrame(float);
+    })();
+  }
+
+  // ---- reveal on enter ----
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
