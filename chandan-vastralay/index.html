@@ -1,754 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>चंदन वस्त्रालय | साड़ी और लेडीज़ कपड़ों की दुकान, सहजनवा</title>
-<meta name="description" content="चंदन वस्त्रालय, सहजनवा (गोरखपुर) — साड़ी, लेडीज़ रेडीमेड और हर उम्र के लिए कपड़े। WhatsApp पर पूछताछ भेजें। रोज़ सुबह 9 से रात 8:30 तक खुला। फोन: +91 88960 99285">
-<meta name="theme-color" content="#160406">
-<meta property="og:title" content="चंदन वस्त्रालय — सहजनवा">
-<meta property="og:description" content="साड़ी, लेडीज़ रेडीमेड और हर उम्र के लिए कपड़े। सहजनवा मेन मार्केट के पास, Ghanshyam Nagar।">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://pproeditorking-cmd.github.io/manas-tripathi/chandan-vastralay/shop-front.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>चंदन वस्त्रालय — आठ लुक | सहजनवा, गोरखपुर</title>
+<meta name="description" content="चंदन वस्त्रालय, सहजनवा (गोरखपुर) — साड़ी, लेडीज़ रेडीमेड और हर उम्र के लिए कपड़े। आठ लुक, एक बार में एक। रोज़ सुबह 9 से रात 8:30। WhatsApp: +91 88960 99285.">
+<meta name="theme-color" content="#0F0D0C">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pproeditorking-cmd.github.io/manas-tripathi/chandan-vastralay/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C1F2C'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23F5EFE4' text-anchor='middle'%3Eच%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#fbf6ef; --bg-2:#f4ece1; --card:#ffffff;
-  --ink:#2c1b20; --accent:#6a2036; --accent-deep:#4d1626; --accent-2:#b0663f;
-  --muted:#7c6a63; --line:#e7d9c9;
-  --gold:#c9a227; --gold-soft:#e8d3a3; --cream:#fbf6ef;
-  --hero-1:#2a0a14; --hero-2:#3f1222; --hero-3:#59203a;
-  --wa:#177a46; --wa-deep:#0f5c34;
+  --bg:#0F0D0C; --bg2:#141110; --ink:#F5EFE4; --muted:rgba(245,239,228,.62);
+  --gold:#D9B678; --gold-dim:rgba(217,182,120,.5); --wine:#5C1F2C;
+  --line:rgba(217,182,120,.18);
+  --ease:cubic-bezier(0.22,1,0.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",sans-serif;
-  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
-h1,h2,h3,.display{font-family:Georgia,"Noto Serif Devanagari","Times New Roman",serif; font-weight:600; margin:0; letter-spacing:-.01em}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  scroll-snap-type:y proximity; scroll-behavior:smooth}
+img{max-width:100%; display:block}
 a{color:inherit}
-img{max-width:100%}
-.wrap{max-width:820px; margin:0 auto; padding:0 20px; position:relative; z-index:2}
-.kicker{font-size:.74rem; letter-spacing:.04em; color:var(--accent-2); margin:0 0 12px; font-weight:700}
-.rule{height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent); margin:0}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:absolute; left:12px; top:-60px; z-index:200; background:var(--gold); color:#141110;
+  padding:10px 16px; border-radius:999px; font-size:.85rem; text-decoration:none; transition:top .2s}
+.skip:focus{top:12px}
 
-/* ---------- nav ---------- */
-.nav{position:fixed; top:0; left:0; right:0; z-index:60; background:rgba(251,246,239,.93); border-bottom:1px solid var(--line); -webkit-backdrop-filter:saturate(120%) blur(6px); backdrop-filter:saturate(120%) blur(6px)}
-.nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:60px}
-.brandmark{display:flex; align-items:center; gap:9px; text-decoration:none; min-width:0}
-.brandmark .mark{width:34px; height:34px; flex:0 0 34px; display:block}
-.brandmark b{font-family:Georgia,"Noto Serif Devanagari",serif; font-size:.98rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.navlink{font-size:.86rem; letter-spacing:.03em; text-decoration:none; color:var(--accent); white-space:nowrap; border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:999px}
+/* ---------- top bar ---------- */
+.top{position:fixed; top:0; left:0; right:0; z-index:60;
+  display:flex; align-items:center; gap:10px; padding:10px 14px;
+  background:rgba(15,13,12,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(217,182,120,.14)}
+.brand{display:flex; align-items:center; gap:9px; min-width:0}
+.bmark{width:30px; height:30px; flex:0 0 30px}
+.bname{display:grid; line-height:1.05; min-width:0}
+.bname b{font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:600; font-size:1rem; letter-spacing:.01em; white-space:nowrap}
+.bname i{font-style:normal; font-size:.52rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold-dim); white-space:nowrap}
+.top .btn{margin-left:auto}
+.btn{display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  padding:11px 18px; border-radius:999px; font-size:.82rem; font-weight:600; letter-spacing:.02em;
+  text-decoration:none; border:1px solid transparent; transition:transform .18s var(--ease), background .18s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold); color:#171310}
+.btn-ghost{border-color:rgba(245,239,228,.24); color:var(--ink)}
+.btn-wa{background:#1f6f4a; color:#F2FFF8}
+.btn-sm{padding:9px 14px; font-size:.76rem}
 
-/* ---------- hero 3D ---------- */
-.hero{position:relative; min-height:92svh; display:flex; align-items:center; padding:104px 0 56px; overflow:hidden;
-  color:var(--cream);
-  background:
-    radial-gradient(120% 80% at 50% -10%, rgba(106,32,54,.75) 0%, transparent 62%),
-    radial-gradient(80% 60% at 82% 108%, rgba(201,162,39,.20) 0%, transparent 66%),
-    linear-gradient(180deg, var(--hero-1) 0%, var(--hero-2) 46%, var(--hero-3) 82%, var(--bg) 100%);
-}
-.scene{position:absolute; inset:0; perspective:900px; perspective-origin:50% 42%; pointer-events:none; z-index:1}
-.drape{position:absolute; left:50%; top:50%; width:200px; height:300px; margin:-190px 0 0 -100px;
-  transform-style:preserve-3d; animation:spin 30s linear infinite; will-change:transform}
-.fold{position:absolute; top:0; left:50%; width:32px; height:100%; margin-left:-16px; border-radius:8px 8px 40px 40px/8px 8px 60px 60px;
-  background:linear-gradient(180deg, rgba(251,246,239,.94), rgba(232,211,163,.78) 26%, rgba(201,162,39,.52) 52%, rgba(106,32,54,.88) 78%, rgba(28,7,16,.98));
-  box-shadow:inset 0 0 22px rgba(0,0,0,.45), 0 0 18px rgba(201,162,39,.10);
-  transform:rotateY(calc(var(--i) * 30deg)) translateZ(126px); opacity:.9;
-}
-@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-.ring{position:absolute; left:50%; top:50%; width:420px; height:420px; margin:-210px 0 0 -210px; border-radius:50%;
-  border:1px solid rgba(232,211,163,.28); transform:rotateX(76deg); animation:ringspin 40s linear infinite}
-.ring.r2{width:300px; height:300px; margin:-150px 0 0 -150px; border-color:rgba(201,162,39,.2); animation-duration:26s; animation-direction:reverse}
-@keyframes ringspin{to{transform:rotateX(76deg) rotateZ(360deg)}}
-.halo{position:absolute; left:50%; top:50%; width:340px; height:340px; margin:-170px 0 0 -170px; border-radius:50%;
-  background:radial-gradient(circle, rgba(201,162,39,.22), transparent 65%); filter:blur(6px)}
-.hero::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-  background:radial-gradient(62% 46% at 50% 50%, rgba(22,5,12,.66) 0%, rgba(22,5,12,.30) 55%, transparent 78%)}
-.hero-inner{position:relative; z-index:3; text-align:center; width:100%}
-.logoplate{display:inline-flex; margin-bottom:20px; filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
-.logoplate .mark{width:68px; height:68px; display:block}
-
-.hero h1{font-size:clamp(2.6rem,13vw,5.6rem); line-height:.94; letter-spacing:-.02em; text-shadow:0 12px 40px rgba(0,0,0,.55)}
-.hero h1 .latinline{display:block; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:clamp(.66rem,3.1vw,.86rem);
-  letter-spacing:.42em; text-transform:uppercase; color:var(--gold-soft); font-weight:700; margin-top:18px}
-.hero h1 em{display:block; font-style:normal; font-size:clamp(.8rem,3.4vw,1rem); color:var(--gold-soft); letter-spacing:.02em; margin-top:6px; font-weight:600}
-.hero .lede{margin:18px auto 0; max-width:34ch; color:#f0e3d6; font-size:1rem}
-.hero .meta{display:flex; flex-wrap:wrap; gap:8px 10px; justify-content:center; margin:20px 0 0; font-size:.82rem; color:var(--gold-soft); letter-spacing:.02em}
-.hero .meta i{display:inline-block; width:6px; height:6px; border-radius:50%; background:#8bd48b; margin-right:6px; vertical-align:2px}
-.cta{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:26px}
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:52px; padding:0 24px; border-radius:12px;
-  text-decoration:none; font-weight:700; font-size:.98rem; border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease}
-.btn:active{transform:translateY(1px)}
-.btn-gold{background:linear-gradient(180deg,#fdf4e4,#efd9b6); color:var(--accent-deep); box-shadow:0 14px 30px rgba(0,0,0,.28)}
-.btn-ghost{background:rgba(255,255,255,.05); color:var(--cream); border-color:rgba(251,246,239,.45)}
-.scrollcue{margin-top:34px; font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:rgba(232,211,163,.6)}
-
-/* ---------- marquee ---------- */
-.marquee{overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg-2); padding:12px 0}
-.marquee div{display:flex; gap:34px; width:max-content; animation:slide 26s linear infinite; font-family:Georgia,"Noto Serif Devanagari",serif; font-size:1rem; color:var(--accent); letter-spacing:.08em}
-.marquee span{white-space:nowrap; opacity:.9}
+/* ---------- name band ---------- */
+.marq{position:fixed; top:51px; left:0; right:0; z-index:55; overflow:hidden;
+  background:var(--wine); border-bottom:1px solid rgba(0,0,0,.35)}
+.marq div{display:flex; width:max-content; animation:slide 34s linear infinite}
+.marq span{display:inline-flex; align-items:center; gap:14px; padding:7px 0 7px 14px;
+  font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:rgba(245,239,228,.9); white-space:nowrap}
+.marq span b{font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:500; letter-spacing:.1em; text-transform:none; font-size:.78rem}
+.marq span::after{content:""; width:4px; height:4px; border-radius:50%; background:rgba(217,182,120,.85); margin-left:6px}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ---------- sections ---------- */
-section{position:relative; padding:64px 0}
-.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px}
-.sec-title{font-size:clamp(1.7rem,6.2vw,2.5rem); line-height:1.1}
-.sec-sub{color:var(--muted); font-size:.94rem; margin:8px 0 0; max-width:46ch}
-.num{font-family:Georgia,serif; font-size:.8rem; color:var(--accent-2); letter-spacing:.2em}
-
-/* collection 3D cards */
-.grid{display:grid; grid-template-columns:1fr; gap:16px}
-.tilt{perspective:900px}
-.pcard{position:relative; background:var(--card);
-  border:1px solid var(--line); border-radius:18px; overflow:hidden; transform-style:preserve-3d;
-  transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease; box-shadow:0 8px 24px rgba(74,42,32,.07)}
-.pcard .media{position:relative; height:170px; overflow:hidden; background:#f0e5d6}
-.pcard .media img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02)}
-.pcard .media.ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--muted);
-  font-size:.78rem; letter-spacing:.04em; font-weight:700;
+/* ---------- intro ---------- */
+.intro{min-height:100svh; display:grid; align-content:center; gap:20px;
+  padding:150px 20px 96px; scroll-snap-align:start; position:relative; overflow:hidden;
   background:
-    repeating-linear-gradient(45deg, rgba(106,32,54,.05) 0 12px, rgba(106,32,54,.09) 12px 24px),
-    linear-gradient(160deg,#faf3ea,#f3e8d9)}
-.pcard .pbody{padding:18px 18px 20px; transform:translateZ(22px)}
-.pcard .tag{font-size:.72rem; letter-spacing:.04em; color:var(--accent-2); font-weight:700}
-.pcard h3{font-size:1.16rem; margin:6px 0 6px}
-.pcard p{margin:0; color:var(--muted); font-size:.9rem}
-.pcard .cardlink{display:inline-block; margin-top:12px; font-size:.86rem; font-weight:700; color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(106,32,54,.3); padding-bottom:1px}
-.shine{position:absolute; inset:0; z-index:3; background:linear-gradient(115deg, transparent 38%, rgba(176,102,63,.13) 50%, transparent 62%); transform:translateX(-120%); transition:transform .7s ease; pointer-events:none}
-.pcard:hover .shine{transform:translateX(120%)}
+    radial-gradient(90% 60% at 80% 0%, rgba(92,31,44,.55), transparent 70%),
+    radial-gradient(70% 50% at 10% 100%, rgba(217,182,120,.10), transparent 70%),
+    var(--bg)}
+.intro .eyebrow{font-size:.6rem; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); margin:0}
+.intro h1{margin:0; font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:600;
+  font-size:clamp(2.4rem,11vw,5.4rem); line-height:.94; letter-spacing:-.02em; max-width:14ch}
+.intro h1 em{font-style:normal; color:var(--gold)}
+.intro p.lead{margin:0; max-width:34ch; color:var(--muted); font-size:1rem}
+.intro .facts{display:flex; flex-wrap:wrap; gap:8px 18px; margin:6px 0 0; padding:14px 0 0; border-top:1px solid var(--line);
+  font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(245,239,228,.72)}
+.intro .cue{display:flex; align-items:center; gap:10px; margin-top:8px;
+  font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-dim)}
+.intro .cue i{display:block; width:1px; height:34px; background:linear-gradient(180deg,var(--gold),transparent); animation:cue 1.9s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(.2); transform-origin:top}60%{transform:scaleY(1)}100%{transform:scaleY(.2); transform-origin:bottom}}
 
-/* photos */
-.photos{display:grid; grid-template-columns:1fr; gap:16px}
-.frame{perspective:800px}
-.frame figure{margin:0; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--card);
-  transform-style:preserve-3d; transition:transform .4s ease; box-shadow:0 14px 34px rgba(74,42,32,.12)}
-.frame img{display:block; width:100%; height:auto}
-.frame figcaption{padding:11px 14px; font-size:.8rem; color:var(--muted); letter-spacing:.04em}
+/* ---------- one look per screen ---------- */
+.look{position:relative; min-height:100svh; display:grid; align-content:space-between;
+  padding:118px 20px 84px; scroll-snap-align:start; overflow:hidden; isolation:isolate;
+  border-top:1px solid rgba(245,239,228,.06);
+  background:
+    radial-gradient(120% 80% at 78% 18%, var(--h), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.02), transparent 40%),
+    var(--bg)}
+.look::before{content:""; position:absolute; inset:0; z-index:-1; opacity:.5;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 96px),
+    radial-gradient(60% 40% at 20% 90%, rgba(0,0,0,.55), transparent 70%)}
+.ghost{position:absolute; right:-.06em; bottom:-.16em; z-index:-1; pointer-events:none;
+  font-family:Georgia,serif; font-weight:700; font-size:clamp(12rem,52vw,30rem); line-height:.72;
+  color:rgba(245,239,228,.045); letter-spacing:-.04em}
+.look-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  font-size:.62rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.look-top .of{color:rgba(245,239,228,.55)}
+.lname{margin:0; font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:600;
+  font-size:clamp(2.1rem,10.5vw,4.6rem); line-height:.96; letter-spacing:-.02em}
+.lname em{font-style:normal; display:block; color:var(--gold)}
+.lname small{display:block; margin-top:10px; font-family:inherit; font-size:.6rem; letter-spacing:.34em;
+  text-transform:uppercase; color:rgba(245,239,228,.5); font-weight:400}
+.plate{display:flex; align-items:center; gap:10px; margin:18px 0 0;
+  font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; color:rgba(245,239,228,.5)}
+.plate i{display:block; width:26px; height:1px; background:var(--gold-dim)}
+.pieces{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0}
+.pieces li{padding:7px 13px; border:1px solid rgba(245,239,228,.16); border-radius:999px;
+  font-size:.78rem; color:rgba(245,239,228,.86); background:rgba(0,0,0,.18)}
+.look-foot{display:grid; gap:12px; margin-top:22px; padding-top:14px; border-top:1px solid var(--line)}
+.price{margin:0; font-size:.78rem; color:rgba(245,239,228,.62); max-width:40ch}
+.price b{color:var(--gold); font-weight:600}
+.look .btn{justify-self:start}
 
-/* why list */
-.why-list{list-style:none; margin:0; padding:0; display:grid; gap:0}
-.why-list li{display:grid; grid-template-columns:44px 1fr; gap:14px; padding:18px 0; border-top:1px solid var(--line); font-size:.96rem}
-.why-list li:last-child{border-bottom:1px solid var(--line)}
-.why-list .n{font-family:Georgia,serif; color:var(--accent-2); font-size:.9rem; letter-spacing:.1em; padding-top:2px}
-.why-list b{display:block; font-size:1rem; margin-bottom:2px}
-.why-list span{color:var(--muted)}
+/* ---------- progress rail ---------- */
+.rail{position:fixed; right:10px; top:50%; transform:translateY(-50%); z-index:58;
+  display:grid; gap:9px; padding:6px}
+.rail a{display:block; width:6px; height:6px; border-radius:50%; background:rgba(245,239,228,.22);
+  transition:background .25s, transform .25s}
+.rail a.on{background:var(--gold); transform:scale(1.5)}
+.prog{position:fixed; top:0; left:0; height:2px; z-index:70; background:var(--gold); width:0; transition:width .12s linear}
 
-/* order */
-.order{background:linear-gradient(180deg,var(--bg-2) 0%,#faf4ec 55%,var(--bg) 100%)}
-.formcard{background:var(--card); border:1px solid var(--line);
-  border-radius:20px; padding:20px; box-shadow:0 16px 44px rgba(74,42,32,.09)}
-.field{margin-bottom:14px}
-.field label{display:block; font-size:.76rem; letter-spacing:.03em; color:var(--accent); margin-bottom:7px; font-weight:700}
-.field input,.field select,.field textarea{
-  width:100%; font:inherit; font-size:1rem; padding:13px 14px; border:1px solid #ddcbb8;
-  border-radius:12px; background:#fff; color:var(--ink); -webkit-appearance:none; appearance:none;
-}
-.field input::placeholder,.field textarea::placeholder{color:#a3938a}
-.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 19px) 23px,calc(100% - 14px) 23px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
-.field select option{background:#fff; color:var(--ink)}
-.field textarea{min-height:78px; resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent-2); outline-offset:1px; border-color:var(--accent-2)}
-.field .hint{display:block; margin-top:6px; font-size:.76rem; color:var(--muted); text-transform:none; letter-spacing:0}
-.photo-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-.pickbtn{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border-radius:11px; border:1px solid #d9c7b2;
-  background:#fff; color:var(--accent); font:inherit; font-weight:700; font-size:.9rem; cursor:pointer}
-.pickbtn:active{background:#faf3ea}
-.photoname{font-size:.84rem; color:var(--muted); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.clearbtn{border:0; background:none; color:var(--accent-2); font:inherit; font-size:.84rem; font-weight:700; text-decoration:underline; cursor:pointer; padding:4px}
-.photoprev{margin-top:10px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#faf3ea; max-width:200px}
-.photoprev img{display:block; width:100%; height:auto}
-.two{display:grid; grid-template-columns:1fr; gap:0}
-@media (min-width:430px){.two{grid-template-columns:1fr 1fr; gap:12px}}
-.preview-label{font-size:.76rem; letter-spacing:.03em; color:var(--accent); font-weight:700; margin:0 0 7px}
-.preview{margin:0 0 14px; padding:13px 14px; background:#faf3ea; border:1px dashed #d9c7b2; border-radius:12px;
-  font-size:.84rem; line-height:1.6; white-space:pre-wrap; color:#4a3a34; font-family:inherit; max-height:230px; overflow:auto}
-.err{display:none; margin:0 0 12px; padding:10px 12px; border-radius:10px; background:#fdecea; border:1px solid #f0c4bf; color:#a3242b; font-size:.86rem; font-weight:600}
-.err.show{display:block}
-.sendbtn{width:100%; min-height:56px; border:0; border-radius:14px; background:linear-gradient(180deg,#1a9a58,var(--wa)); color:#fff;
-  font:inherit; font-weight:700; font-size:1rem; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;
-  box-shadow:0 16px 34px rgba(21,122,70,.3); transition:transform .18s ease}
-.sendbtn:active{transform:translateY(1px); background:var(--wa-deep)}
-.altline{text-align:center; font-size:.88rem; color:var(--muted); margin:14px 0 0}
-.altline a{font-weight:700; color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(106,32,54,.3)}
-.honest{margin:18px 0 0; padding:15px 17px; border-radius:14px; border:1px solid var(--line); background:#f7efe4; font-size:.86rem; color:#4a3a34}
-.honest b{color:var(--accent)}
+/* ---------- all eight ---------- */
+.index8{padding:84px 20px; scroll-snap-align:start; background:var(--bg2); border-top:1px solid var(--line)}
+.index8 h2{margin:0 0 4px; font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:600;
+  font-size:clamp(1.5rem,6vw,2.2rem)}
+.index8 .sub{margin:0 0 22px; font-size:.66rem; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-dim)}
+.index8 ol{list-style:none; margin:0; padding:0; display:grid; gap:0; counter-reset:n}
+.index8 li a{display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:14px;
+  padding:14px 2px; border-bottom:1px solid rgba(245,239,228,.09); text-decoration:none}
+.index8 li a:hover{background:rgba(217,182,120,.05)}
+.index8 .n{font-size:.62rem; letter-spacing:.2em; color:var(--gold-dim); font-variant-numeric:tabular-nums}
+.index8 .nm{font-family:Georgia,"Noto Serif Devanagari",serif; font-size:1.02rem}
+.index8 .pc{font-size:.7rem; color:rgba(245,239,228,.5); text-align:right}
 
-/* visit */
-.visit{background:var(--bg)}
-.info{border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--card)}
-.row{display:grid; grid-template-columns:92px 1fr; gap:12px; padding:16px; border-bottom:1px solid var(--line); font-size:.95rem}
-.row:last-child{border-bottom:0}
-.row dt{color:var(--accent-2); font-size:.74rem; letter-spacing:.03em; margin:0; padding-top:3px}
-.row dd{margin:0}
-.row dd b{font-weight:600}
-.opensub{margin:2px 0 0; color:var(--muted); font-size:.86rem}
-.mapbtn{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:18px; min-height:52px; border-radius:14px;
-  background:linear-gradient(180deg,#7d2a43,var(--accent)); color:#fdf6ec; text-decoration:none; font-weight:700;
-  box-shadow:0 12px 26px rgba(106,32,54,.22)}
+/* ---------- visit ---------- */
+.visit{padding:84px 20px 96px; scroll-snap-align:start; background:var(--bg); border-top:1px solid var(--line)}
+.visit h2{margin:0 0 18px; font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:600;
+  font-size:clamp(1.6rem,6.4vw,2.4rem)}
+.vfacts{display:grid; gap:16px; margin:0; padding:18px 0 0; border-top:1px solid var(--line); max-width:520px}
+.vfacts div{display:grid; gap:3px}
+.vfacts dt{font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.vfacts dd{margin:0; font-size:.98rem; color:rgba(245,239,228,.88)}
+.vfacts a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--gold-dim)}
+.vfacts .mut{color:rgba(245,239,228,.5); font-size:.8rem}
+.visit .cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
 
-/* footer */
-.board{margin:18px 0 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card); max-width:420px}
-.board img{display:block; width:100%; height:auto}
-.board figcaption{padding:10px 13px; font-size:.8rem; color:var(--muted)}
-footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba(255,255,255,.08)}
-.foot{display:grid; gap:14px; justify-items:center; text-align:center}
-.foot .mark{width:46px; height:46px; display:block}
-.foot b{font-family:Georgia,"Noto Serif Devanagari",serif; font-size:1.05rem; color:var(--cream)}
-.foot p{margin:0; color:#cdb9ae; font-size:.86rem}
-.foot a{color:var(--gold-soft); text-decoration:none}
-.credit{font-size:.72rem; color:#a78d80; letter-spacing:.12em; text-transform:uppercase; margin-top:6px}
+/* ---------- footer + callbar ---------- */
+footer{padding:34px 20px 108px; border-top:1px solid rgba(245,239,228,.08);
+  font-size:.68rem; color:rgba(245,239,228,.45); line-height:1.7}
+footer a{color:rgba(245,239,228,.7)}
+.callbar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; gap:10px; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(15,13,12,0), rgba(15,13,12,.94) 40%)}
+.callbar .btn{flex:1}
 
-/* sticky bar */
-.callbar{position:fixed; left:0; right:0; bottom:0; z-index:70; display:flex; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(251,246,239,.97); border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(74,42,32,.08)}
-.callbar a{flex:1; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border-radius:12px; text-decoration:none; font-weight:700; font-size:.94rem}
-.callbar .c1{background:linear-gradient(180deg,#7d2a43,var(--accent)); color:#fdf6ec}
-.callbar .c2{background:#fff; color:var(--accent); border:1px solid var(--line)}
-
-/* reveal + responsive */
-.reveal{opacity:0; transform:translateY(26px) scale(.985); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1; transform:none}
-@media (min-width:640px){
-  .grid{grid-template-columns:1fr 1fr}
-  .photos{grid-template-columns:1fr 1fr}
-  .logoplate img{height:52px}
+@media (min-width:820px){
+  .intro{padding:190px 56px 120px}
+  .look{padding:150px 56px 110px; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr auto; column-gap:64px}
+  .look-top{grid-column:1/-1}
+  .look .lname{grid-column:1; align-self:end}
+  .look .plate,.look .pieces,.look .look-foot{grid-column:2}
+  .look .pieces{align-self:end; justify-content:flex-start}
+  .look .look-foot{margin-top:0}
+  .index8,.visit{padding-left:56px; padding-right:56px}
+  .rail{right:22px}
+  .callbar{display:none}
+  footer{padding-bottom:40px}
 }
 @media (prefers-reduced-motion:reduce){
-  .drape,.ring,.marquee div{animation:none}
-  .reveal{opacity:1; transform:none; transition:none}
-  .pcard,.frame figure{transition:none}
+  body{scroll-behavior:auto; scroll-snap-type:none}
+  .marq div{animation:none}
+  .intro .cue i{animation:none}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="cv-mark" viewBox="0 0 64 64">
-    <circle cx="32" cy="32" r="31" fill="#6a2036"/>
-    <circle cx="32" cy="32" r="28.2" fill="none" stroke="#c9a227" stroke-width=".8" opacity=".6"/>
-    <rect x="29.4" y="21" width="5.2" height="24" rx="2.6" transform="rotate(-38 32 45)" fill="#fbf6ef" opacity=".42"/>
-    <rect x="29.4" y="17" width="5.2" height="28" rx="2.6" transform="rotate(-19 32 45)" fill="#fbf6ef" opacity=".7"/>
-    <rect x="29.4" y="13" width="5.2" height="32" rx="2.6" fill="#fbf6ef"/>
-    <rect x="29.4" y="17" width="5.2" height="28" rx="2.6" transform="rotate(19 32 45)" fill="#fbf6ef" opacity=".7"/>
-    <rect x="29.4" y="21" width="5.2" height="24" rx="2.6" transform="rotate(38 32 45)" fill="#fbf6ef" opacity=".42"/>
-    <circle cx="32" cy="48.6" r="1.9" fill="#c9a227"/>
-  </symbol>
-</svg>
+<a class="skip" href="#looks">आठ लुक पर जाएँ</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
-<nav class="nav">
-  <div class="wrap">
-    <a class="brandmark" href="#top">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#cv-mark"></use></svg>
-      <b>चंदन वस्त्रालय</b>
-    </a>
-    <a class="navlink" href="#order">ऑर्डर</a>
+<header class="top">
+  <div class="brand">
+    <svg class="bmark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="15" fill="#5C1F2C"/>
+      <text x="32" y="45" font-family="Georgia,serif" font-size="34" fill="#F5EFE4" text-anchor="middle">च</text>
+    </svg>
+    <span class="bname"><b>चंदन वस्त्रालय</b><i>Chandan Vastralay</i></span>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="scene" id="scene" aria-hidden="true">
-    <div class="halo"></div>
-    <div class="ring"></div>
-    <div class="ring r2"></div>
-    <div class="drape" id="drape">
-      <span class="fold" style="--i:0"></span><span class="fold" style="--i:1"></span>
-      <span class="fold" style="--i:2"></span><span class="fold" style="--i:3"></span>
-      <span class="fold" style="--i:4"></span><span class="fold" style="--i:5"></span>
-      <span class="fold" style="--i:6"></span><span class="fold" style="--i:7"></span>
-      <span class="fold" style="--i:8"></span><span class="fold" style="--i:9"></span>
-      <span class="fold" style="--i:10"></span><span class="fold" style="--i:11"></span>
-    </div>
-  </div>
-  <div class="wrap hero-inner">
-    <div class="logoplate" role="img" aria-label="चंदन वस्त्रालय"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#cv-mark"></use></svg></div>
-    <h1>चंदन<br>वस्त्रालय<span class="latinline">Chandan Vastralay</span><em>सहजनवाँ, गोरखपुर</em></h1>
-    <p class="lede">साड़ी और लेडीज़ कपड़ों की दुकान — हर उम्र के लिए कलेक्शन, एक ही जगह।</p>
-    <div class="meta">
-      <span>Google पर 4.0 ★ · 63 रिव्यू</span><span>·</span><span><i></i>रोज़ सुबह 9:00 – रात 8:30</span>
-    </div>
-    <div class="cta">
-      <a class="btn btn-gold" href="#order">ऑर्डर / पूछताछ भेजें</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=CHANDAN+VASTRALAY&amp;query_place_id=ChIJe-nuY6g5kTkRfFamDlbziJo" target="_blank" rel="noopener">दुकान का रास्ता</a>
-    </div>
-    <p class="scrollcue">नीचे देखें ↓</p>
-  </div>
+  <a class="btn btn-gold btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">पूछताछ</a>
 </header>
 
-<div class="marquee" aria-hidden="true">
+<div class="marq" aria-hidden="true">
   <div>
-    <span>साड़ी</span><span>·</span><span>लेडीज़ रेडीमेड</span><span>·</span><span>हर उम्र के लिए कपड़े</span><span>·</span><span>स्टोर में शॉपिंग</span><span>·</span><span>UPI · कार्ड · Google Pay</span><span>·</span>
-    <span>साड़ी</span><span>·</span><span>लेडीज़ रेडीमेड</span><span>·</span><span>हर उम्र के लिए कपड़े</span><span>·</span><span>स्टोर में शॉपिंग</span><span>·</span><span>UPI · कार्ड · Google Pay</span><span>·</span>
+    <span><b>Chandan Vastralay</b> · चन्दन वस्त्रालय</span><span><b>Chandan Vastralay</b> · चन्दन वस्त्रालय</span><span><b>Chandan Vastralay</b> · चन्दन वस्त्रालय</span><span><b>Chandan Vastralay</b> · चन्दन वस्त्रालय</span><span><b>Chandan Vastralay</b> · चन्दन वस्त्रालय</span><span><b>Chandan Vastralay</b> · चन्दन वस्त्रालय</span>
   </div>
 </div>
 
-<section id="collection">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">कलेक्शन</p>
-        <h2 class="sec-title">दुकान पर क्या मिलता है</h2>
-        <p class="sec-sub">ग्राहकों के रिव्यू में सबसे ज़्यादा यही बातें आती हैं।</p>
-      </div>
-      <span class="num">01</span>
-    </div>
-    <div class="grid">
-      <div class="tilt reveal">
-        <article class="pcard">
-          <div class="shine"></div>
-          <div class="media ph">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-2h7.4l1.2 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
-            फोटो यहाँ आएगी
-          </div>
-          <div class="pbody">
-            <span class="tag">साड़ी</span>
-            <h3>साड़ी कलेक्शन</h3>
-            <p>दुकान की खास पहचान — महिलाओं की साड़ियों का अच्छा चुनाव।</p>
-            <a class="cardlink" href="#order" data-cat="साड़ी">साड़ी के लिए पूछें →</a>
-          </div>
-        </article>
-      </div>
-      <div class="tilt reveal">
-        <article class="pcard">
-          <div class="shine"></div>
-          <div class="media ph">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-2h7.4l1.2 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
-            फोटो यहाँ आएगी
-          </div>
-          <div class="pbody">
-            <span class="tag">लेडीज़</span>
-            <h3>लेडीज़ रेडीमेड</h3>
-            <p>रोज़ पहनने से लेकर खास मौकों तक, महिलाओं के तैयार कपड़े।</p>
-            <a class="cardlink" href="#order" data-cat="लेडीज़ रेडीमेड">इसके लिए पूछें →</a>
-          </div>
-        </article>
-      </div>
-      <div class="tilt reveal">
-        <article class="pcard">
-          <div class="shine"></div>
-          <div class="media ph">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-2h7.4l1.2 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
-            फोटो यहाँ आएगी
-          </div>
-          <div class="pbody">
-            <span class="tag">फैमिली</span>
-            <h3>हर उम्र के लिए कपड़े</h3>
-            <p>बच्चों से बड़ों तक — पूरे परिवार के लिए एक ही दुकान पर वैरायटी।</p>
-            <a class="cardlink" href="#order" data-cat="बच्चों / परिवार के कपड़े">इसके लिए पूछें →</a>
-          </div>
-        </article>
-      </div>
-      <div class="tilt reveal">
-        <article class="pcard">
-          <div class="shine"></div>
-          <div class="media"><img src="shop-inside.jpg" alt="दुकान के अंदर साड़ियों के रैक" width="1000" height="563" loading="lazy"></div>
-          <div class="pbody">
-            <span class="tag">खरीदारी</span>
-            <h3>स्टोर में शॉपिंग</h3>
-            <p>सीधे दुकान आकर कपड़े देखें, छुएं और पसंद करें।</p>
-          </div>
-        </article>
-      </div>
-    </div>
-    <p class="sec-sub" style="margin-top:18px">कीमत, स्टॉक और नए कलेक्शन की जानकारी के लिए दुकान पर आएं या फोन करें — वेबसाइट पर कीमतें नहीं दी गई हैं। जिन कैटेगरी की असली फोटो अभी नहीं है, वहाँ खाली जगह छोड़ी गई है; किसी दूसरी दुकान या इंटरनेट की तस्वीर नहीं लगाई गई।</p>
+<nav class="rail" aria-label="लुक">
+  <a href="#l1" aria-label="लुक 1"></a><a href="#l2" aria-label="लुक 2"></a><a href="#l3" aria-label="लुक 3"></a><a href="#l4" aria-label="लुक 4"></a>
+  <a href="#l5" aria-label="लुक 5"></a><a href="#l6" aria-label="लुक 6"></a><a href="#l7" aria-label="लुक 7"></a><a href="#l8" aria-label="लुक 8"></a>
+</nav>
+
+<section class="intro">
+  <p class="eyebrow">सहजनवाँ · गोरखपुर</p>
+  <h1>आठ पूरे लुक,<br><em>एक बार में एक।</em></h1>
+  <p class="lead">नीचे स्क्रॉल करते जाइए — हर लुक अपनी पूरी स्क्रीन लेता है: नंबर, नाम, उसमें क्या-क्या है और कीमत की बात।</p>
+  <p class="facts"><span>4.0 ★ · 63 रिव्यू</span><span>रोज़ 9:00 – 8:30</span><span>Ghanshyam Nagar, सहजनवाँ</span></p>
+  <p class="cue"><i></i> स्क्रॉल करें</p>
+</section>
+
+<main id="looks">
+
+<section class="look" id="l1" data-i="1" style="--h:#2A1119">
+  <span class="ghost" aria-hidden="true">01</span>
+  <div class="look-top"><span class="no">No.01</span><span class="of">1 / 8</span></div>
+  <h2 class="lname">साड़ी<em>रोज़ का लुक</em><small>Daily Saree</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>साड़ी</li><li>ब्लाउज पीस</li><li>फॉल-पिको</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
   </div>
 </section>
 
-<section id="shop">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">दुकान</p>
-        <h2 class="sec-title">असली दुकान, असली तस्वीरें</h2>
-        <p class="sec-sub">ये दोनों तस्वीरें दुकान की अपनी Google लिस्टिंग से हैं।</p>
-      </div>
-      <span class="num">02</span>
-    </div>
-    <div class="photos">
-      <div class="frame reveal">
-        <figure>
-          <img src="shop-front.jpg" alt="चंदन वस्त्रालय की दुकान, बाहर से — साइन बोर्ड और दुकान" width="1000" height="750" loading="lazy">
-          <figcaption>बाहर से दुकान — Ghanshyam Nagar, सहजनवा</figcaption>
-        </figure>
-      </div>
-      <div class="frame reveal">
-        <figure>
-          <img src="shop-inside.jpg" alt="दुकान के अंदर साड़ियों के रैक और सेक्शन" width="1000" height="563" loading="lazy">
-          <figcaption>अंदर साड़ियों का सेक्शन</figcaption>
-        </figure>
-      </div>
-    </div>
+<section class="look" id="l2" data-i="2" style="--h:#231018">
+  <span class="ghost" aria-hidden="true">02</span>
+  <div class="look-top"><span class="no">No.02</span><span class="of">2 / 8</span></div>
+  <h2 class="lname">साड़ी<em>शादी का लुक</em><small>Wedding Saree</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>साड़ी</li><li>मैचिंग ब्लाउज</li><li>दुपट्टा</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
   </div>
 </section>
 
-<section id="why" style="background:linear-gradient(180deg,var(--bg-2),var(--bg))">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">भरोसा</p>
-        <h2 class="sec-title">लोग यहाँ क्यों आते हैं</h2>
-      </div>
-      <span class="num">03</span>
-    </div>
-    <ul class="why-list reveal">
-      <li><span class="n">01</span><div><b>वैरायटी</b><span>ग्राहक लिखते हैं कि यहाँ हर उम्र के लिए कपड़ों का अच्छा चुनाव है।</span></div></li>
-      <li><span class="n">02</span><div><b>साड़ी की जानी-मानी दुकान</b><span>महिलाओं की साड़ियों के लिए ग्राहक यहाँ आते हैं।</span></div></li>
-      <li><span class="n">03</span><div><b>पेमेंट आसान</b><span>क्रेडिट/डेबिट कार्ड, UPI और Google Pay चलता है।</span></div></li>
-      <li><span class="n">04</span><div><b>हफ्ते के सातों दिन खुला</b><span>सुबह 9:00 से रात 8:30 तक।</span></div></li>
-    </ul>
+<section class="look" id="l3" data-i="3" style="--h:#1A1B26">
+  <span class="ghost" aria-hidden="true">03</span>
+  <div class="look-top"><span class="no">No.03</span><span class="of">3 / 8</span></div>
+  <h2 class="lname">सिल्क साड़ी<em>चमक वाला लुक</em><small>Silk Saree</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>सिल्क साड़ी</li><li>ब्लाउज पीस</li><li>मैचिंग दुपट्टा</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
   </div>
 </section>
 
-<section class="order" id="order">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">ऑर्डर</p>
-        <h2 class="sec-title">सीधे दुकान को मैसेज भेजें</h2>
-        <p class="sec-sub">क्या चाहिए, साइज़ और नाम-फोन भरें। नीचे वाला बटन आपका मैसेज तैयार करके दुकान के WhatsApp (+91 88960 99285) पर खोल देगा — भेजने से पहले आप उसे पढ़ सकते हैं।</p>
-      </div>
-      <span class="num">04</span>
-    </div>
-
-    <form class="formcard reveal" id="orderForm" novalidate>
-      <div class="field">
-        <label for="f-cat">क्या चाहिए</label>
-        <select id="f-cat">
-          <option>साड़ी</option>
-          <option>लेडीज़ रेडीमेड</option>
-          <option>बच्चों / परिवार के कपड़े</option>
-          <option>कुछ और / पूछना है</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="f-item">थोड़ा और बताएं</label>
-        <input id="f-item" type="text" placeholder="जैसे: लाल कॉटन साड़ी, शादी के लिए" autocomplete="off">
-        <span class="hint">जो पसंद है वो लिख दें — रंग, मौका या कपड़ा।</span>
-      </div>
-
-      <div class="field">
-        <label for="f-photo">कपड़े की फोटो (अगर है)</label>
-        <div class="photo-row">
-          <button class="pickbtn" type="button" id="pickBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.2-2h7.4l1.2 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5Z"/><circle cx="12" cy="13" r="3.4"/></svg>
-            फोटो चुनें
-          </button>
-          <span class="photoname" id="photoName">कोई फोटो नहीं चुनी</span>
-          <button class="clearbtn" type="button" id="clearPhoto" hidden>हटाएँ</button>
-        </div>
-        <input id="f-photo" type="file" accept="image/*" hidden>
-        <div class="photoprev" id="photoPrev" hidden><img id="photoImg" alt="आपकी चुनी हुई कपड़े की फोटो"></div>
-        <span class="hint">जो कपड़ा चाहिए उसकी फोटो गैलरी से चुन लें। फोटो सिर्फ़ आपके फोन में दिखती है — वेबसाइट उसे अपलोड या सेव नहीं करती। WhatsApp खुलने पर वो फोटो खुद अटैच करके भेजें।</span>
-      </div>
-
-      <div class="two">
-        <div class="field">
-          <label for="f-size">साइज़</label>
-          <select id="f-size">
-            <option>पता नहीं</option>
-            <option>फ्री साइज़</option>
-            <option>S</option>
-            <option>M</option>
-            <option>L</option>
-            <option>XL</option>
-            <option>XXL</option>
-            <option>कस्टम नाप</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-qty">संख्या</label>
-          <input id="f-qty" type="number" min="1" max="20" step="1" value="1" inputmode="numeric">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="f-name">आपका नाम</label>
-        <input id="f-name" type="text" placeholder="नाम" autocomplete="name" required>
-      </div>
-
-      <div class="field">
-        <label for="f-phone">फोन नंबर</label>
-        <input id="f-phone" type="tel" placeholder="10 अंकों का मोबाइल नंबर" autocomplete="tel" inputmode="tel" maxlength="14" required>
-        <span class="hint">दुकान इसी नंबर पर आपको जवाब देगी।</span>
-      </div>
-
-      <div class="field">
-        <label for="f-addr">पता (अगर घर पर चाहिए)</label>
-        <textarea id="f-addr" placeholder="मोहल्ला / गाँव, सहजनवा के पास"></textarea>
-        <span class="hint">दुकान से खुद लेना है तो यह खाली छोड़ दें।</span>
-      </div>
-
-      <p class="preview-label">यह मैसेज जाएगा</p>
-      <pre class="preview" id="preview" aria-live="polite"></pre>
-
-      <p class="err" id="formErr" role="alert"></p>
-
-      <button class="sendbtn" type="submit">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.6-5.9c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.1 5 5 0 0 0 1 2.7 11 11 0 0 0 4.3 3.8 5 5 0 0 0 2.1.6 2.6 2.6 0 0 0 1.9-.8 2.3 2.3 0 0 0 .4-1.2c0-.1-.1-.2-.2-.3Z"/></svg>
-        WhatsApp पर मैसेज खोलें
-      </button>
-
-      <p class="altline">WhatsApp नहीं खुल रहा? सीधे कॉल करें: <a href="tel:+918896099285">+91 88960 99285</a></p>
-    </form>
-
-    <p class="honest reveal">
-      <b>यह पूछताछ है, पक्का ऑर्डर नहीं।</b> दुकान WhatsApp पर कीमत, स्टॉक और डिलीवरी बताएगी — उसके बाद ही ऑर्डर पक्का होगा।<br>
-      <b>पेमेंट वेबसाइट पर नहीं लिया जाता</b> — पैसे दुकान पर ही देंगे, जब सामान देख लें। यहाँ कोई ऑनलाइन पेमेंट नहीं है।
-    </p>
+<section class="look" id="l4" data-i="4" style="--h:#1E1520">
+  <span class="ghost" aria-hidden="true">04</span>
+  <div class="look-top"><span class="no">No.04</span><span class="of">4 / 8</span></div>
+  <h2 class="lname">लेडीज़ सूट<em>रोज़ पहनने का</em><small>Ladies Suit</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>कुर्ता</li><li>सलवार</li><li>दुपट्टा</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
   </div>
+</section>
+
+<section class="look" id="l5" data-i="5" style="--h:#171F1A">
+  <span class="ghost" aria-hidden="true">05</span>
+  <div class="look-top"><span class="no">No.05</span><span class="of">5 / 8</span></div>
+  <h2 class="lname">कुर्ती सेट<em>हल्का लुक</em><small>Kurti Set</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>कुर्ती</li><li>पजामा</li><li>दुपट्टा</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
+  </div>
+</section>
+
+<section class="look" id="l6" data-i="6" style="--h:#26130F">
+  <span class="ghost" aria-hidden="true">06</span>
+  <div class="look-top"><span class="no">No.06</span><span class="of">6 / 8</span></div>
+  <h2 class="lname">लहंगा-चोली<em>शादी-ब्याह का</em><small>Lehenga Choli</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>लहंगा</li><li>चोली</li><li>दुपट्टा</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
+  </div>
+</section>
+
+<section class="look" id="l7" data-i="7" style="--h:#1A1A1E">
+  <span class="ghost" aria-hidden="true">07</span>
+  <div class="look-top"><span class="no">No.07</span><span class="of">7 / 8</span></div>
+  <h2 class="lname">ब्लाउज-दुपट्टा<em>मैचिंग का लुक</em><small>Blouse &amp; Dupatta</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>ब्लाउज</li><li>दुपट्टा</li><li>मैचिंग पीस</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
+  </div>
+</section>
+
+<section class="look" id="l8" data-i="8" style="--h:#201A12">
+  <span class="ghost" aria-hidden="true">08</span>
+  <div class="look-top"><span class="no">No.08</span><span class="of">8 / 8</span></div>
+  <h2 class="lname">बच्चों और परिवार<em>सबके लिए</em><small>Kids &amp; Family</small></h2>
+  <p class="plate"><i></i>तस्वीर दुकान से आने पर</p>
+  <ul class="pieces"><li>बच्चों के सेट</li><li>फैमिली मैचिंग</li><li>रोज़ के कपड़े</li></ul>
+  <div class="look-foot">
+    <p class="price"><b>कीमत दुकान पर तय होगी</b> — यहाँ कोई कीमत नहीं लिखी। WhatsApp पर पूछ लें।</p>
+    <a class="btn btn-ghost btn-sm" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">इस लुक के लिए पूछें</a>
+  </div>
+</section>
+
+</main>
+
+<section class="index8" id="all8">
+  <h2>आठों लुक</h2>
+  <p class="sub">ऊपर से नीचे — नंबर और नाम</p>
+  <ol>
+    <li><a href="#l1"><span class="n">No.01</span><span class="nm">साड़ी · रोज़</span><span class="pc">साड़ी · ब्लाउज · फॉल</span></a></li>
+    <li><a href="#l2"><span class="n">No.02</span><span class="nm">साड़ी · शादी</span><span class="pc">साड़ी · ब्लाउज · दुपट्टा</span></a></li>
+    <li><a href="#l3"><span class="n">No.03</span><span class="nm">सिल्क साड़ी</span><span class="pc">सिल्क · ब्लाउज · दुपट्टा</span></a></li>
+    <li><a href="#l4"><span class="n">No.04</span><span class="nm">लेडीज़ सूट</span><span class="pc">कुर्ता · सलवार · दुपट्टा</span></a></li>
+    <li><a href="#l5"><span class="n">No.05</span><span class="nm">कुर्ती सेट</span><span class="pc">कुर्ती · पजामा · दुपट्टा</span></a></li>
+    <li><a href="#l6"><span class="n">No.06</span><span class="nm">लहंगा-चोली</span><span class="pc">लहंगा · चोली · दुपट्टा</span></a></li>
+    <li><a href="#l7"><span class="n">No.07</span><span class="nm">ब्लाउज-दुपट्टा</span><span class="pc">ब्लाउज · दुपट्टा · मैचिंग</span></a></li>
+    <li><a href="#l8"><span class="n">No.08</span><span class="nm">बच्चों और परिवार</span><span class="pc">सेट · मैचिंग</span></a></li>
+  </ol>
 </section>
 
 <section class="visit" id="visit">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <p class="kicker">पता</p>
-        <h2 class="sec-title">दुकान की जानकारी</h2>
-        <p class="sec-sub">सहजनवा मेन मार्केट के पास, Ghanshyam Nagar में।</p>
-      </div>
-      <span class="num">05</span>
-    </div>
-    <dl class="info reveal">
-      <div class="row">
-        <dt>पता</dt>
-        <dd><b>चंदन वस्त्रालय</b><br>Ghanshyam Nagar, Ghanshyam Nagri,<br>सहजनवा, उत्तर प्रदेश 273209<br><span style="color:var(--muted);font-size:.86rem">प्लस कोड: Q657+38 सहजनवा</span></dd>
-      </div>
-      <div class="row">
-        <dt>फोन</dt>
-        <dd><a href="tel:+918896099285" style="text-decoration:none;font-weight:600">+91 88960 99285</a></dd>
-      </div>
-      <div class="row">
-        <dt>समय</dt>
-        <dd>सोमवार से रविवार — हर दिन<p class="opensub">सुबह 9:00 से रात 8:30 तक</p></dd>
-      </div>
-    </dl>
-    <figure class="board">
-      <img src="logo-sign.jpg" alt="दुकान का साइन बोर्ड — चंदन वस्त्रालय, सहजनवाँ, गोरखपुर" width="780" height="226" loading="lazy">
-      <figcaption>दुकान का असली बोर्ड — Ghanshyam Nagar, सहजनवा</figcaption>
-    </figure>
-    <a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=CHANDAN+VASTRALAY&amp;query_place_id=ChIJe-nuY6g5kTkRfFamDlbziJo" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      Google Maps पर खोलें
-    </a>
+  <h2>दुकान पर आइए</h2>
+  <dl class="vfacts">
+    <div><dt>दुकान</dt><dd>चंदन वस्त्रालय — साड़ी और लेडीज़ कपड़े</dd></div>
+    <div><dt>पता</dt><dd>Ghanshyam Nagar, Ghanshyam Nagri, सहजनवाँ, उत्तर प्रदेश 273209<br><span class="mut">सहजनवा मेन मार्केट के पास · प्लस कोड Q657+38</span></dd></div>
+    <div><dt>समय</dt><dd>सोमवार से रविवार — हर दिन, सुबह 9:00 से रात 8:30</dd></div>
+    <div><dt>फोन / WhatsApp</dt><dd><a href="tel:+918896099285">+91 88960 99285</a></dd></div>
+  </dl>
+  <div class="cta">
+    <a class="btn btn-wa" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">WhatsApp पर पूछें</a>
+    <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=CHANDAN+VASTRALAY&amp;query_place_id=ChIJe-nuY6g5kTkRfFamDlbziJo" target="_blank" rel="noopener">Maps पर खोलें</a>
+    <a class="btn btn-ghost" href="tel:+918896099285">कॉल करें</a>
   </div>
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#cv-mark"></use></svg>
-    <b>चंदन वस्त्रालय</b>
-    <p>Ghanshyam Nagar, सहजनवा, उत्तर प्रदेश 273209</p>
-    <p><a href="tel:+918896099285">+91 88960 99285</a></p>
-    <p class="credit">Website by Manas Tripathi</p>
-  </div>
+  <p>आठ लुक इस समय ढाँचा हैं — हर लुक की तस्वीर दुकान की अपनी आएगी, तब वही जगह भर जाएगी। किसी दूसरी दुकान या इंटरनेट की तस्वीर यहाँ नहीं लगाई गई।</p>
+  <p>कीमत, स्टॉक और नया कलेक्शन दुकान पर या WhatsApp पर — वेबसाइट पर कोई कीमत नहीं दी गई। यह पूछताछ है, पक्का ऑर्डर नहीं; पैसे दुकान पर ही देंगे।</p>
+  <p>Website by <a href="https://github.com/pproeditorking-cmd" target="_blank" rel="noopener">Manas Tripathi</a></p>
 </footer>
 
 <div class="callbar">
-  <a class="c1" href="#order">ऑर्डर करें</a>
-  <a class="c2" href="tel:+918896099285">कॉल करें</a>
+  <a class="btn btn-wa" href="https://wa.me/918896099285?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A4%A8%20%E0%A4%B5%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%21%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%87%E0%A4%B8%20%E0%A4%B2%E0%A5%81%E0%A4%95%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%20%E2%80%94%20%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%95%E0%A5%80%E0%A4%AE%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%89%E0%A4%AA%E0%A4%B2%E0%A4%AC%E0%A5%8D%E0%A4%A7%E0%A4%A4%E0%A4%BE%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%80%E0%A4%9C%E0%A4%BF%E0%A4%8F%E0%A5%A4">WhatsApp पर पूछें</a>
+  <a class="btn btn-ghost" href="tel:+918896099285">कॉल करें</a>
 </div>
-
-<script>
-(function(){
-  var SHOP = '918896099285';
-  var byId = function(id){ return document.getElementById(id); };
-  var form = byId('orderForm'), err = byId('formErr'), preview = byId('preview');
-  var fields = ['f-cat','f-item','f-size','f-qty','f-name','f-phone','f-addr'];
-
-  function clean(v){ return (v || '').replace(/\s+/g, ' ').trim(); }
-
-  var photoInput = byId('f-photo'), photoPrev = byId('photoPrev'), photoImg = byId('photoImg'),
-      photoName = byId('photoName'), pickBtn = byId('pickBtn'), clearBtn = byId('clearPhoto');
-  var hasPhoto = false;
-
-  function resetPhoto(){
-    hasPhoto = false;
-    photoInput.value = '';
-    photoPrev.hidden = true;
-    photoImg.removeAttribute('src');
-    photoName.textContent = 'कोई फोटो नहीं चुनी';
-    clearBtn.hidden = true;
-  }
-
-  if (pickBtn) {
-    pickBtn.addEventListener('click', function(){ photoInput.click(); });
-    clearBtn.addEventListener('click', function(){ resetPhoto(); refresh(); });
-
-    photoInput.addEventListener('change', function(){
-      var f = photoInput.files && photoInput.files[0];
-      if (!f) return;
-      hasPhoto = true;
-      photoName.textContent = f.name ? f.name.slice(0, 30) : 'फोटो चुनी गई';
-      clearBtn.hidden = false;
-      var url = URL.createObjectURL(f);
-      var img = new Image();
-      img.onload = function(){
-        try {
-          var MAX = 1000, w = img.naturalWidth || 1, h = img.naturalHeight || 1;
-          var sc = Math.min(1, MAX / Math.max(w, h));
-          var c = document.createElement('canvas');
-          c.width = Math.max(1, Math.round(w * sc));
-          c.height = Math.max(1, Math.round(h * sc));
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          photoImg.src = c.toDataURL('image/jpeg', 0.82);
-          c.width = c.height = 0;
-          photoPrev.hidden = false;
-        } catch (err) {
-          photoPrev.hidden = true;
-          photoName.textContent = 'फोटो चुनी गई (प्रीव्यू नहीं बना)';
-        }
-        URL.revokeObjectURL(url);
-      };
-      img.onerror = function(){
-        photoPrev.hidden = true;
-        photoName.textContent = 'फोटो चुनी गई (प्रीव्यू नहीं बना)';
-        URL.revokeObjectURL(url);
-      };
-      img.src = url;
-      refresh();
-    });
-  }
-
-  function buildMessage(forPreview){
-    var name = clean(byId('f-name').value);
-    var phone = clean(byId('f-phone').value).replace(/[^0-9]/g, '');
-    if (phone.length > 10 && phone.indexOf('91') === 0) phone = phone.slice(2);
-    var addr = clean(byId('f-addr').value);
-    var item = clean(byId('f-item').value);
-    var cat = byId('f-cat').value;
-    var size = byId('f-size').value;
-    var qty = clean(byId('f-qty').value) || '1';
-
-    var lines = [];
-    lines.push('नमस्ते चंदन वस्त्रालय 🙏');
-    lines.push('वेबसाइट से ऑर्डर की पूछताछ:');
-    lines.push('');
-    lines.push('कैटेगरी: ' + cat);
-    if (item) lines.push('क्या चाहिए: ' + item);
-    if (hasPhoto) lines.push('फोटो: कपड़े की जो फोटो मैंने चुनी है, वो इस चैट में भेजी जा रही है।');
-    lines.push('साइज़: ' + size);
-    lines.push('संख्या: ' + qty);
-    lines.push('');
-    lines.push('नाम: ' + (name || (forPreview ? '(आपका नाम)' : '')));
-    lines.push('फोन: ' + (phone || (forPreview ? '(आपका नंबर)' : '')));
-    if (addr) lines.push('पता: ' + addr);
-    lines.push('');
-    lines.push('कृपया कीमत और उपलब्धता बता दीजिए। पेमेंट दुकान पर ही करना है।');
-    return lines.join('\n');
-  }
-
-  function waUrl(msg){ return 'https://wa.me/' + SHOP + '?text=' + encodeURIComponent(msg); }
-  function refresh(){ preview.textContent = buildMessage(true); }
-
-  fields.forEach(function(id){
-    var el = byId(id);
-    if (!el) return;
-    el.addEventListener('input', refresh);
-    el.addEventListener('change', refresh);
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function(a){
-    a.addEventListener('click', function(){
-      var sel = byId('f-cat'), want = a.getAttribute('data-cat');
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].text === want) { sel.selectedIndex = i; break; }
-      }
-      refresh();
-    });
-  });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    err.classList.remove('show');
-    var name = clean(byId('f-name').value);
-    var phone = clean(byId('f-phone').value).replace(/[^0-9]/g, '');
-    if (phone.length > 10 && phone.indexOf('91') === 0) phone = phone.slice(2);
-    var qty = parseInt(byId('f-qty').value, 10);
-
-    if (name.length < 2) {
-      err.textContent = 'अपना नाम लिख दीजिए, ताकि दुकान आपको बुला सके।';
-      err.classList.add('show'); byId('f-name').focus(); return;
-    }
-    if (!/^[6-9][0-9]{9}$/.test(phone)) {
-      err.textContent = 'फोन नंबर 10 अंकों का सही मोबाइल नंबर होना चाहिए (जैसे 9876543210)।';
-      err.classList.add('show'); byId('f-phone').focus(); return;
-    }
-    if (!qty || qty < 1 || qty > 20) {
-      err.textContent = 'संख्या 1 से 20 के बीच रखें।';
-      err.classList.add('show'); byId('f-qty').focus(); return;
-    }
-    window.location.href = waUrl(buildMessage(false));
-  });
-
-  refresh();
-
-  /* ---- 3D depth: pointer parallax + scroll tilt + reveal ---- */
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scene = byId('scene'), hero = byId('top');
-
-  if (!reduce && scene && hero) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    var onMove = function(e){
-      var p = e.touches ? e.touches[0] : e;
-      var r = hero.getBoundingClientRect();
-      tx = ((p.clientX - r.left) / r.width - .5) * 26;
-      ty = ((p.clientY - r.top) / r.height - .5) * 18;
-      if (!raf) raf = requestAnimationFrame(step);
-    };
-    var step = function(){
-      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-      scene.style.transform = 'rotateY(' + cx.toFixed(2) + 'deg) rotateX(' + (-cy).toFixed(2) + 'deg)';
-      raf = (Math.abs(tx - cx) > .1 || Math.abs(ty - cy) > .1) ? requestAnimationFrame(step) : null;
-    };
-    hero.addEventListener('pointermove', onMove, { passive: true });
-    hero.addEventListener('touchmove', onMove, { passive: true });
-  }
-
-  if (!reduce) {
-    var tiltables = document.querySelectorAll('.pcard');
-    Array.prototype.forEach.call(tiltables, function(card){
-      var wrap = card.parentElement;
-      wrap.addEventListener('pointermove', function(e){
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - .5;
-        var py = (e.clientY - r.top) / r.height - .5;
-        card.style.transform = 'rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 9).toFixed(2) + 'deg) translateZ(6px)';
-        card.style.boxShadow = '0 26px 50px rgba(0,0,0,.45)';
-      });
-      wrap.addEventListener('pointerleave', function(){
-        card.style.transform = '';
-        card.style.boxShadow = '';
-      });
-    });
-
-    var frames = document.querySelectorAll('.frame figure');
-    var onScroll = function(){
-      var vh = window.innerHeight;
-      Array.prototype.forEach.call(frames, function(f){
-        var r = f.getBoundingClientRect();
-        var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-        f.style.transform = 'rotateX(' + (p * 7).toFixed(2) + 'deg) rotateY(' + (p * -5).toFixed(2) + 'deg)';
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
-    Array.prototype.forEach.call(revealEls, function(el){ io.observe(el); });
-  } else {
-    Array.prototype.forEach.call(revealEls, function(el){ el.classList.add('in'); });
-  }
-})();
-</script>
 
 <script type="application/ld+json">
 {
@@ -757,21 +355,61 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
   "name": "चंदन वस्त्रालय",
   "alternateName": "Chandan Vastralay",
   "telephone": "+918896099285",
-  "image": "https://pproeditorking-cmd.github.io/manas-tripathi/chandan-vastralay/shop-front.jpg",
-  "logo": "https://pproeditorking-cmd.github.io/manas-tripathi/chandan-vastralay/logo-sign.jpg",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ghanshyam Nagar, Ghanshyam Nagri",
-    "addressLocality": "Sahjanwa",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "273209",
-    "addressCountry": "IN"
-  },
+  "address": {"@type":"PostalAddress","streetAddress":"Ghanshyam Nagar, Ghanshyam Nagri","addressLocality":"Sahjanwa","addressRegion":"Uttar Pradesh","postalCode":"273209","addressCountry":"IN"},
   "openingHours": "Mo-Su 09:00-20:30",
   "paymentAccepted": "Credit Card, Debit Card, UPI, Google Pay",
-  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.0", "reviewCount": "63"},
+  "aggregateRating": {"@type":"AggregateRating","ratingValue":"4.0","reviewCount":"63"},
+  "url": "https://pproeditorking-cmd.github.io/manas-tripathi/chandan-vastralay/",
   "hasMap": "https://www.google.com/maps/search/?api=1&query=CHANDAN+VASTRALAY&query_place_id=ChIJe-nuY6g5kTkRfFamDlbziJo"
 }
+</script>
+
+<script>
+(function(){
+  var looks = [].slice.call(document.querySelectorAll('.look'));
+  var dots = [].slice.call(document.querySelectorAll('.rail a'));
+  var prog = document.getElementById('prog');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var i = parseInt(e.target.getAttribute('data-i'), 10) - 1;
+        dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
+      });
+    }, {threshold: 0.55});
+    looks.forEach(function(el){ io.observe(el); });
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0).toFixed(2) + '%';
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* arrow keys step one look at a time on desktop */
+  document.addEventListener('keydown', function(ev){
+    if (reduce) return;
+    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp' && ev.key !== 'PageDown' && ev.key !== 'PageUp') return;
+    var y = window.scrollY, best = null, bestD = Infinity;
+    looks.forEach(function(el){
+      var d = Math.abs(el.offsetTop - y);
+      if (d < bestD) { bestD = d; best = el; }
+    });
+    if (!best) return;
+    var idx = looks.indexOf(best) + (ev.key === 'ArrowDown' || ev.key === 'PageDown' ? 1 : -1);
+    var t = looks[Math.max(0, Math.min(looks.length - 1, idx))];
+    if (t) { ev.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+})();
 </script>
 </body>
 </html>
